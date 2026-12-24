@@ -32,17 +32,17 @@ RAMPS = {
 
 def palette():
     return {
-        "asphalt": material("asphalt", (0.030, 0.040, 0.054), 0, 0.85),
-        "line": material("line", (0.42, 0.50, 0.58), 0, 0.6),
-        "rail": material("rail", (0.30, 0.35, 0.40), 0.85, 0.42),
-        "concrete": material("concrete", (0.13, 0.15, 0.18), 0, 0.9),
-        "ground": material("ground", (0.014, 0.022, 0.032), 0, 1.0),
+        "asphalt": material("asphalt", (0.0389, 0.0389, 0.0401), 0, 0.85),
+        "line": material("line", (0.4888, 0.4888, 0.5035), 0, 0.6),
+        "rail": material("rail", (0.343, 0.343, 0.3533), 0.85, 0.42),
+        "concrete": material("concrete", (0.1479, 0.1479, 0.1523), 0, 0.9),
+        "ground": material("ground", (0.021, 0.021, 0.0216), 0, 1.0),
         "reflector": material("reflector", (0.5, 0.26, 0.08), 0, 0.5, 0.25),
-        "foliage": material("foliage", (0.016, 0.030, 0.034), 0, 1.0),
-        "building": material("building", (0.012, 0.022, 0.036), 0, 1.0),
+        "foliage": material("foliage", (0.0273, 0.0273, 0.0281), 0, 1.0),
+        "building": material("building", (0.0209, 0.0209, 0.0215), 0, 1.0),
         "window_warm": material("window_warm", (1.0, 0.66, 0.34), 0, 0.5, 1.0),
-        "window_cool": material("window_cool", (0.45, 0.78, 1.0), 0, 0.5, 1.0),
-        "signal": material("signal", (0.03, 0.55, 1.0), 0, 0.5, 1.0),
+        "window_cool": material("window_cool", (1.0, 0.88, 0.74), 0, 0.5, 1.0),
+        "signal": material("signal", (0.05, 0.7, 0.25), 0, 0.5, 1.0),
     }
 
 
@@ -235,7 +235,7 @@ def build_camera(coll):
         view.data.keyframe_insert("lens", frame=frame)
     sc = bpy.context.scene
     sc.frame_start, sc.frame_end = 0, 5 * PHASE
-    for name, frame in (("DESCENT", 0), ("A_TRUCK_RUNNING", 1), ("B_BLACKOUT", 2), ("C_FLEETTRACK", 3), ("D_TRUCK_MARKED", 4)):
+    for name, frame in (("DESCENT", 0), ("A_TRUCK_RUNNING", 1), ("B_BLACKOUT", 2), ("C_FLEETINDIA", 3), ("D_TRUCK_MARKED", 4)):
         sc.timeline_markers.new(name, frame=frame * PHASE)
     sc.camera = view
     return cam, tgt

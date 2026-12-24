@@ -16,8 +16,8 @@ export function DistanceChart({ data }: { data: { day: string; km: number }[] })
             {data.map((d, i) => (
               <li key={d.day} className="flex-1">
                 <button type="button" aria-label={`${d.day}: ${d.km} kilometres`} onMouseEnter={() => setOn(i)} onMouseLeave={() => setOn(null)} onFocus={() => setOn(i)} onBlur={() => setOn(null)} className="relative flex h-full w-full items-end justify-center">
-                  <span className="w-6 rounded-t-[4px] bg-cyan transition-opacity" style={{ height: `${(d.km / top) * 100}%`, opacity: on === null || on === i ? 1 : 0.45 }} />
-                  {on === i && <span className="label-type absolute z-10 whitespace-nowrap border border-line bg-midnight px-2 py-1 text-white" style={{ bottom: `calc(${(d.km / top) * 100}% + 8px)` }}>{d.km} km</span>}
+                  <span className="w-6 rounded-t-[4px] bg-brand transition-opacity" style={{ height: `${(d.km / top) * 100}%`, opacity: on === null || on === i ? 1 : 0.45 }} />
+                  {on === i && <span className="label-type absolute z-10 whitespace-nowrap border border-line bg-coal px-2 py-1 text-white" style={{ bottom: `calc(${(d.km / top) * 100}% + 8px)` }}>{d.km} km</span>}
                 </button>
               </li>
             ))}

@@ -8,7 +8,7 @@ import { journey } from './journeyState'
 export const TRUCK_URL = '/models/truck.glb'
 const DRACO = '/draco/'
 const LAMPS: { at: [number, number, number]; size: number; color: string }[] = [
-  { at: [0.92, 0.9, 2.56], size: 1.9, color: '#dff1ff' }, { at: [-0.92, 0.9, 2.56], size: 1.9, color: '#dff1ff' },
+  { at: [0.92, 0.9, 2.56], size: 1.9, color: '#eeeeef' }, { at: [-0.92, 0.9, 2.56], size: 1.9, color: '#eeeeef' },
   { at: [0.98, 0.98, -13.32], size: 1.1, color: '#ff2a1c' }, { at: [-0.98, 0.98, -13.32], size: 1.1, color: '#ff2a1c' },
 ]
 
@@ -32,7 +32,7 @@ export function Truck({ glow }: { glow: THREE.Texture }) {
     model.traverse((o) => {
       const m = (o as THREE.Mesh).material as THREE.MeshPhysicalMaterial | undefined
       if (m?.name === 'glass') { m.metalness = 0; m.roughness = 0.16; m.clearcoat = 0; m.specularIntensity = 0.45; m.envMapIntensity = 1.6 }
-      if (m?.name === 'paint') { m.color.set('#1d3f66'); m.metalness = 0.4; m.roughness = 0.34 }
+      if (m?.name === 'paint') { m.color.set('#0f5a38'); m.metalness = 0.4; m.roughness = 0.34 }
       if (m?.name === 'lamp_amber') m.emissiveIntensity = 1.1
       if (m?.name === 'lamp_red') m.emissiveIntensity = 1.6
     })
@@ -54,7 +54,7 @@ export function Truck({ glow }: { glow: THREE.Texture }) {
 
   return (
     <>
-    <mesh rotation-x={-Math.PI / 2} position={[0, 0.02, -5.4]} renderOrder={1}><planeGeometry args={[4.6, 18.4]} /><meshBasicMaterial map={shadow} color="#000309" transparent depthWrite={false} /></mesh>
+    <mesh rotation-x={-Math.PI / 2} position={[0, 0.02, -5.4]} renderOrder={1}><planeGeometry args={[4.6, 18.4]} /><meshBasicMaterial map={shadow} color="#030304" transparent depthWrite={false} /></mesh>
     <group ref={body}>
       <primitive object={model} />
       {LAMPS.map((l, i) => (

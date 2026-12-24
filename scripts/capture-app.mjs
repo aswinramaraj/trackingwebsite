@@ -1,9 +1,9 @@
-// Photographs the real FleetTrack web app (../tracker-app/web) filled with DEMONSTRATION data.
+// Photographs the real FleetIndia web app (../tracker-app/web) filled with DEMONSTRATION data.
 //   node scripts/capture-app.mjs [outDir]
 // The app is copied to a temporary folder and built there; the app's own folder is only read.
 // Every API call is answered here, so no backend, account or customer data is involved.
 import { execFileSync, spawn } from 'node:child_process'
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { stripTypeScriptTypes } from 'node:module'
@@ -11,7 +11,7 @@ import { chromium } from 'playwright'
 
 const out = process.argv[2] ?? 'public/images', PORT = 4391
 const src = new URL('../../tracker-app/web', import.meta.url).pathname
-const dir = process.env.APP_COPY ?? mkdtempSync(join(tmpdir(), 'fleettrack-app-'))
+const dir = process.env.APP_COPY ?? mkdtempSync(join(tmpdir(), 'fleetindia-app-'))
 if (!existsSync(join(dir, 'dist'))) {
   cpSync(src, dir, { recursive: true, filter: (p) => !/\/\.env/.test(p) })
   execFileSync('npx', ['vite', 'build'], { cwd: dir, stdio: 'ignore' })
@@ -81,6 +81,43 @@ try {
     await page.screenshot({ path: `${out}/${name}.png`, clip })
     console.log(name)
   }
+  // The 3D dashboard: one sharp picture of the whole app plus the position of every panel, so Blender can rebuild it as solid parts.
+  const logo = `data:image/svg+xml;base64,${readFileSync('public/brand/fleetindia.svg').toString('base64')}`, layout = {}
+  for (const [name, key, path, viewport, scale] of [['app-ui', 'wide', '/', { width: 1720, height: 1075 }, 1.6], ['app-ui-phone', 'tall', '/map', { width: 390, height: 780 }, 3]]) {
+    const page = await browser.newPage({ viewport, deviceScaleFactor: scale, timezoneId: 'Asia/Kolkata', locale: 'en-IN' })
+    await page.route('**/api/v1/**', (r) => r.fulfill({ json: { data: answer(new URL(r.request().url()).pathname.replace('/api/v1', '')) } }))
+    await page.routeWebSocket('**/socket.io/**', () => {})
+    await page.addInitScript((u) => { localStorage.setItem('gps.refreshToken', 'demo'); localStorage.setItem('gps.user', JSON.stringify(u)); localStorage.setItem('pk.theme', '"dark"') }, user)
+    await page.goto(`http://localhost:${PORT}${path}`)
+    await page.locator('.leaflet-marker-pane .bub').first().waitFor({ timeout: 15000 })
+    await page.keyboard.press('Escape')
+    await page.getByRole('button', { name: 'Skip' }).click({ timeout: 2500 }).catch(() => {})
+    await page.mouse.move(2, viewport.height - 200)
+    await page.waitForLoadState('networkidle').catch(() => {})
+    await page.waitForTimeout(1500)
+    layout[key] = await page.evaluate(([key, vehicles, logo]) => {
+      const box = (e) => { const r = e.getBoundingClientRect(), n = (v) => +v.toFixed(1); return { rect: [n(r.x), n(r.y), n(r.width), n(Math.min(r.height, innerHeight - r.y))], r: Math.min(parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0, r.height / 2, r.width / 2) } }
+      const all = (q, root = document) => [...root.querySelectorAll(q)].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 4 && r.top < innerHeight - 30 && r.left >= 0 })
+      const panel = (name, e, raised = []) => ({ name, ...box(e), layers: raised.flatMap(([q, d]) => all(q, e).map((x) => ({ ...box(x), d }))) })
+      const map = document.querySelector('.leaflet-marker-pane'), plates = all('.vrow .plate')
+      const markers = [...map.querySelectorAll('.bub')].map((b, i) => { const r = b.getBoundingClientRect(), label = b.closest('.mk')?.textContent.trim() || '', v = vehicles.find((x) => label.includes(x.plate)) ?? vehicles[i], p = plates.find((x) => x.textContent.trim() === v.plate); return { x: r.x + r.width / 2, y: r.y + r.height / 2, kind: v.kind, status: v.status, plate: p ? box(p).rect : null } }).filter((m) => m.y < (key === 'tall' ? 460 : innerHeight - 30) && m.x > 0 && m.x < innerWidth)
+      map.style.display = 'none'; document.querySelector('.leaflet-shadow-pane')?.style.setProperty('display', 'none')
+      if (key === 'tall') return { w: innerWidth, h: innerHeight, markers, panels: [
+        panel('TOPBAR', document.querySelector('.topbar'), [['.cmd-trigger', 0.4], ['.initials', 0.5]]), panel('MAP', document.querySelector('.map-main'), [['.map-btn', 0.6], ['.map-zoom', 0.6]]),
+        panel('HEAD', document.querySelector('.map-side .head'), [['.chip', 0.4], ['.switch', 0.4]]), ...all('.vrow').map((e, i) => panel(`ROW${i}`, e, [['.thumb', 0.5]]))] }
+      // the product is called FleetIndia now; the app itself still shows its earlier name here
+      document.querySelector('.brand').innerHTML = `<img src="${logo}" style="height:38px;width:auto;margin-left:4px">`
+      const [mapCard, fleet] = all('.main-side > .card')
+      return { w: innerWidth, h: innerHeight, markers, panels: [
+        panel('SIDEBAR', document.querySelector('.sidebar'), [['.nav-link.active', 0.4], ['.count', 0.35]]), panel('TOPBAR', document.querySelector('.topbar'), [['.cmd-trigger', 0.35], ['.right .initials', 0.4]]),
+        panel('GREET', document.querySelector('.page-head'), [['.btn', 0.55]]), ...all('.grid.c4 > .card').map((e, i) => panel(`CARD${i}`, e, [['.kpi-icon', 0.5], ['.delta', 0.3]])),
+        panel('MAP', mapCard, [['.chip', 0.5], ['.map-btn', 0.6], ['.map-zoom', 0.6]]), panel('FLEET', fleet, [['.thumb', 0.45]])] }
+    }, [key, vehicles.map(({ plate, kind, status }) => ({ plate, kind, status })), logo])
+    await page.waitForTimeout(400)
+    await page.screenshot({ path: `${out}/${name}.png` })
+    console.log(name, layout[key].panels.length, 'panels', layout[key].markers.length, 'vehicles')
+  }
+  writeFileSync('src/components/3d/dashboard.meta.json', JSON.stringify(layout, null, 1) + '\n')
 } finally {
   await browser.close()
   try { process.kill(-server.pid) } catch {}

@@ -165,64 +165,32 @@ def build_fleet(coll, m):
     return [b.done(recalc=True) for b in (car, van, truck)]
 
 
-def build_display(coll, m, name, w, h):
-    """A thin display standing in the sky, facing the way the visitor arrives from (-forward)."""
-    b = Builder(name, coll)
-    e, t, c = 0.55, 0.7, 0.5
-    outline = [(-w / 2 - e + c, -h / 2 - e), (w / 2 + e - c, -h / 2 - e), (w / 2 + e, -h / 2 - e + c), (w / 2 + e, h / 2 + e - c), (w / 2 + e - c, h / 2 + e), (-w / 2 - e + c, h / 2 + e), (-w / 2 - e, h / 2 + e - c), (-w / 2 - e, -h / 2 - e + c)]
-    front, back = [P(x, 0.02, z) for x, z in outline], [P(x, t, z) for x, z in outline]
-    b.face(front, m["frame"])
-    b.face(back[::-1], m["frame"])
-    for i in range(8):
-        j = (i + 1) % 8
-        b.face([front[j], front[i], back[i], back[j]], m["frame"])
-    frame = b.done(recalc=True)
-    # the picture goes on this separate plane; UVs map it once, upright, as seen from -forward
-    me = bpy.data.meshes.new(name.replace("COMMAND", "SCREEN"))
-    # seen from -forward looking along +forward, screen left is +x
-    me.from_pydata([P(w / 2, 0, -h / 2), P(-w / 2, 0, -h / 2), P(-w / 2, 0, h / 2), P(w / 2, 0, h / 2)], [], [(0, 1, 2, 3)])
-    uv = me.uv_layers.new(name="UVMap")
-    for i, c2 in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
-        uv.data[i].uv = c2
-    me.materials.append(m["screen"])
-    screen = bpy.data.objects.new(me.name, me)
-    coll.objects.link(screen)
-    if me.polygons[0].normal.dot(P(0, -1, 0)) < 0:
-        me.flip_normals()
-    return [frame, screen]
-
-
 def main():
     scene = reset()
     m = {
-        "asphalt": material("net_asphalt", (0.050, 0.068, 0.092), 0, 0.8),
-        "edge": material("net_edge", (0.30, 0.46, 0.60), 0, 0.6, 0.35),
-        "concrete": material("net_concrete", (0.13, 0.16, 0.20), 0, 0.9),
-        "building": material("net_building", (0.030, 0.050, 0.078), 0.1, 0.8),
+        "asphalt": material("net_asphalt", (0.0659, 0.0659, 0.0679), 0, 0.8),
+        "edge": material("net_edge", (0.40, 0.52, 0.45), 0, 0.6, 0.35),
+        "concrete": material("net_concrete", (0.1565, 0.1565, 0.1612), 0, 0.9),
+        "building": material("net_building", (0.0478, 0.0478, 0.0492), 0.1, 0.8),
         "window_warm": material("net_window_warm", (1.0, 0.66, 0.34), 0, 0.5, 0.9),
-        "window_cool": material("net_window_cool", (0.45, 0.78, 1.0), 0, 0.5, 0.9),
-        "car_paint": material("fleet_paint", (0.62, 0.66, 0.70), 0.35, 0.35),
-        "white_paint": material("fleet_white", (0.78, 0.81, 0.84), 0.05, 0.45),
-        "cab_paint": material("fleet_cab", (0.02, 0.09, 0.24), 0.4, 0.35),
-        "glass": material("fleet_glass", (0.006, 0.010, 0.016), 0, 0.12),
+        "window_cool": material("net_window_cool", (1.0, 0.88, 0.74), 0, 0.5, 0.9),
+        "car_paint": material("fleet_paint", (0.6544, 0.6544, 0.674), 0.35, 0.35),
+        "white_paint": material("fleet_white", (0.8058, 0.8058, 0.83), 0.05, 0.45),
+        "cab_paint": material("fleet_cab", (0.005, 0.10, 0.04), 0.4, 0.35),
+        "glass": material("fleet_glass", (0.0096, 0.0096, 0.0099), 0, 0.12),
         "tyre": material("fleet_tyre", (0.01, 0.01, 0.012), 0, 0.9),
-        "frame": material("display_frame", (0.020, 0.030, 0.045), 0.8, 0.3),
-        "screen": material("display_screen", (0.02, 0.03, 0.05), 0, 0.5),
     }
-    env, fleet, desk = (collection(n) for n in ("FT_ENV_CONNECTED_NETWORK_V01", "FT_VEHICLE_FLEET_V01", "FT_ENV_COMMAND_CENTER_V01"))
+    env, fleet = (collection(n) for n in ("FT_ENV_CONNECTED_NETWORK_V01", "FT_VEHICLE_FLEET_V01"))
     import json
     with open(os.path.join(SITE, "src/components/3d/visibility.meta.json")) as fh:
         ramps = list(json.load(fh)["ramps"].values())
     network, paths = build_network(env, m)
     town = build_town(env, m, paths, ramps)
     cars = build_fleet(fleet, m)
-    wide = build_display(desk, m, "FT_ENV_COMMAND_WIDE_V01", 40, 30)
-    tall = build_display(desk, m, "FT_ENV_COMMAND_TALL_V01", 22, 44)
     raw, web = os.path.join(SITE, "assets-src/exports"), os.path.join(SITE, "public/models")
     report = {
         "FT_ENV_CONNECTED_NETWORK_V01": export([network, town], "FT_ENV_CONNECTED_NETWORK_V01", raw, web),
         "FT_VEHICLE_FLEET_V01": export(cars, "FT_VEHICLE_FLEET_V01", raw, web),
-        "FT_ENV_COMMAND_CENTER_V01": export(wide + tall, "FT_ENV_COMMAND_CENTER_V01", raw, web, uv=True),
     }
     write_json(os.path.join(raw, "FT_SOLUTION_V01.report.json"), report)
     write_json(os.path.join(SITE, "src/components/3d/solution.meta.json"), {"tile": TILE, "span": SPAN, "highway": HIGHWAY, "along": ALONG, "across": ACROSS})
@@ -240,10 +208,6 @@ def main():
         ref.objects.link(o)
     for o, x in zip(cars, (-4.3, 0, 4.2)):
         o.location = P(x, 40)
-    for o in wide:
-        o.location = P(0, 60, 96)
-    for o in tall:
-        o.location = P(60, 60, 96)
     w = bpy.data.worlds.new("FT_WORLD_NIGHT")
     scene.world = w
     w.use_nodes = True
@@ -260,7 +224,7 @@ def main():
         scene.cycles.samples, scene.cycles.use_denoising = 12, True
         scene.render.resolution_x, scene.render.resolution_y = 640, 360
         scene.view_settings.exposure = 1.5
-        for name, at, to in (("top", (60, -60, 330), (0, 190, 0)), ("fleet", (11, 52, 5), (0, 38, 1)), ("bridge", (40, -30, 16), (-9, 22, 5)), ("display", (20, -10, 98), (18, 60, 96))):
+        for name, at, to in (("top", (60, -60, 330), (0, 190, 0)), ("fleet", (11, 52, 5), (0, 38, 1)), ("bridge", (40, -30, 16), (-9, 22, 5))):
             cam.location = P(*at)
             cam.rotation_euler = (P(*to) - P(*at)).to_track_quat("-Z", "Y").to_euler()
             scene.render.filepath = os.path.join(SITE, f"assets-src/previews/FT_SOLUTION_{name}.png")

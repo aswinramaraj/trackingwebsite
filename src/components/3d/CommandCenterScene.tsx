@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { journey } from '@/components/three/journeyState'
 import { smooth } from '@/components/three/math'
-import { HUB } from './SolutionScene'
+import { HUB } from './DashboardModel'
 
 const URLS = { room: '/models/FT_ENV_COMMAND_ROOM_V01.glb', wall: '/models/FT_ENV_DISPLAY_WALL_V01.glb' }
 const PICTURES = { FT_ENV_DISPLAY_PICTURE_LEFT_V01: '/images/app-vehicles.webp', FT_ENV_DISPLAY_PICTURE_RIGHT_V01: '/images/app-alerts.webp' }
@@ -25,9 +25,9 @@ function roomMaterial(source: THREE.Material) {
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>
         vec3 toLight = normalize(vec3(0., 0., -3.) - vRoom), n = normalize(cross(dFdx(vRoom), dFdy(vRoom)));
         float lit = (abs(dot(n, toLight)) * .8 + .2) * 900. / (900. + away * away);
-        gl_FragColor.rgb += diffuseColor.rgb * vec3(.75, .95, 1.2) * lit * 2.2 * step(length(emissive), .01);
-        if (n.y > .9 || n.y < -.9) gl_FragColor.rgb += vec3(.006, .014, .026) * exp(-abs(vRoom.x) / 16.) * exp(min(0., vRoom.z) / 45.);
-        gl_FragColor.rgb += vec3(.02, .3, .6) * exp(-pow((away - uFormed) / 2.4, 2.)) * (1. - smoothstep(90., 150., uFormed));`)
+        gl_FragColor.rgb += diffuseColor.rgb * vec3(.96, 1., .97) * lit * 2.2 * step(length(emissive), .01);
+        if (n.y > .9 || n.y < -.9) gl_FragColor.rgb += vec3(.012, .016, .013) * exp(-abs(vRoom.x) / 16.) * exp(min(0., vRoom.z) / 45.);
+        gl_FragColor.rgb += vec3(.04, .45, .2) * exp(-pow((away - uFormed) / 2.4, 2.)) * (1. - smoothstep(90., 150., uFormed));`)
   }
   m.customProgramCacheKey = () => 'room'
   return m

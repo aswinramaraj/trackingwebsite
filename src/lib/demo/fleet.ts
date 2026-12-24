@@ -30,9 +30,9 @@ export const vehicles: DemoVehicle[] = [
 ]
 
 export const statusMeta: Record<Status, { label: string; color: string }> = {
-  moving: { label: 'Moving', color: '#00d5ff' },
-  stopped: { label: 'Stopped', color: '#f4f8fc' },
-  offline: { label: 'Offline', color: '#7d90a6' },
+  moving: { label: 'Moving', color: '#5fc78a' },
+  stopped: { label: 'Stopped', color: '#f2f2f2' },
+  offline: { label: 'Offline', color: '#8a8a8a' },
 }
 
 /** Circle geofence, as in the API: center + radiusM. */

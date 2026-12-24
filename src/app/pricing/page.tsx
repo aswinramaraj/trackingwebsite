@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { FinalCta } from '@/components/sections/FinalCta'
 import { ButtonLink, PageHero, SpecList } from '@/components/ui'
 
-export const metadata: Metadata = { title: 'Pricing', description: 'How FleetTrack quotes work for one vehicle or a whole fleet.', alternates: { canonical: '/pricing' } }
+export const metadata: Metadata = { title: 'Pricing', description: 'How FleetIndia quotes work for one vehicle or a whole fleet.', alternates: { canonical: '/pricing' } }
 
 const offers = [
   { name: 'One vehicle', text: 'For your own car, bike, scooter or van.', cta: 'Ask for a price', items: ['GT06N tracker with SIM', 'Live map, trips and replay', 'Alerts on your phone', 'Sharing with family'] },
@@ -15,7 +15,7 @@ export default function Page() {
       <PageHero title="A clear quote before you commit." intro="We price by what you need tracked. Tell us about your vehicles and we will send a written quote." />
       <section className="shell pb-24 md:pb-32"><div className="grid border border-line md:grid-cols-2">
         {offers.map((o, n) => (
-          <article key={o.name} className={`flex flex-col p-8 md:p-12 ${n ? 'border-t border-line bg-navy md:border-t-0 md:border-l' : ''}`}>
+          <article key={o.name} className={`flex flex-col p-8 md:p-12 ${n ? 'border-t border-line bg-panel md:border-t-0 md:border-l' : ''}`}>
             <h2 className="text-[length:var(--text-sub)]">{o.name}</h2><p className="mt-3 max-w-[40ch] text-mute">{o.text}</p>
             <ul className="mt-8 mb-10 grow">{o.items.map((i) => <li key={i} className="border-t border-line py-3">{i}</li>)}</ul>
             <div><ButtonLink href="/contact" kind={n ? 'primary' : 'ghost'} arrow>{o.cta}</ButtonLink></div>

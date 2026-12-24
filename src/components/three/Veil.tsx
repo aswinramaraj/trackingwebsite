@@ -25,14 +25,14 @@ export function Veil() {
         // darkness with a pool of light growing out of the truck
         float R=uHole*3.6,d=length(vec2((vP.x-uTruck.x)*uAspect,vP.y-uTruck.y));
         float a=uDark*mix(1.,smoothstep(R-.5,R+.12,d),step(.0001,uHole)), edge=exp(-pow((d-R)/.018,2.))*smoothstep(0.,.05,uHole)*(1.-uHole)*uDark;
-        gl_FragColor=vec4(vec3(.001,.003,.007)*(1.-edge)+vec3(.02,.45,.8)*edge, max(a,edge*.35));
+        gl_FragColor=vec4(vec3(.002,.002,.002)*(1.-edge)+vec3(.05,.6,.26)*edge, max(a,edge*.35));
         #include <colorspace_fragment>
         return;
       }
       vec2 p=vec2(vP.x*uAspect,vP.y);
       // two cloud layers rushing outwards: each grows, fades and restarts further away
       float c=0.; for(int i=0;i<2;i++){ float t=fract(uTravel+float(i)*.5); c+=fbm(p*mix(5.,.7,t)+float(i)*19.)*sin(t*3.1416); }
-      vec3 cloud=mix(vec3(.012,.03,.06),vec3(.062,.115,.18),smoothstep(.2,.85,c));
+      vec3 cloud=mix(vec3(.02,.02,.021),vec3(.12,.115,.115),smoothstep(.2,.85,c));
       float a=smoothstep(1.-uAmount*1.25,1.35-uAmount*1.25,c*.75+.18);
       gl_FragColor=vec4(cloud, max(a*min(1.,uAmount*3.),smoothstep(.8,.97,uAmount)));
       #include <colorspace_fragment>

@@ -32,16 +32,16 @@ function Device({ pose }: { pose: RefObject<number> }) {
 export default function TrackerCanvas({ pose, active }: { pose: RefObject<number>; active: boolean }) {
   return (
     <Canvas aria-hidden frameloop={active ? 'always' : 'never'} dpr={[1, 1.75]} camera={{ position: [0, 0.4, 5], fov: 34 }} gl={{ antialias: true, alpha: true, toneMappingExposure: 1.2 }}>
-      <directionalLight position={[3, 5, 4]} intensity={1.3} color="#e4f2ff" />
-      <directionalLight position={[-4, 1, -2]} intensity={2.2} color="#00d5ff" />
+      <directionalLight position={[3, 5, 4]} intensity={1.3} color="#f0f0f1" />
+      <directionalLight position={[-4, 1, -2]} intensity={2.2} color="#3ccb7f" />
       <Suspense fallback={null}>
         <Device pose={pose} />
         <Environment resolution={128} frames={1}>
           <Lightformer intensity={3} position={[0, 4, 2]} scale={[7, 1.4, 1]} rotation-x={Math.PI / 2} />
-          <Lightformer intensity={2} position={[-4, 1, 1]} scale={[1, 5, 1]} rotation-y={Math.PI / 2} color="#80e7ff" />
+          <Lightformer intensity={2} position={[-4, 1, 1]} scale={[1, 5, 1]} rotation-y={Math.PI / 2} color="#9be8bf" />
           <Lightformer intensity={1.6} position={[4, 0, 2]} scale={[0.8, 5, 1]} rotation-y={-Math.PI / 2} />
         </Environment>
-        <ContactShadows position={[0, -1.35, 0]} opacity={0.6} scale={8} blur={2.6} far={3} color="#000814" />
+        <ContactShadows position={[0, -1.35, 0]} opacity={0.6} scale={8} blur={2.6} far={3} color="#070708" />
       </Suspense>
     </Canvas>
   )

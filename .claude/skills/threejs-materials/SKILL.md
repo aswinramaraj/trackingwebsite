@@ -20,3 +20,4 @@ Check the installed revision and renderer before applying migration notes or cha
 Verify the requested change in neutral and final lighting, at oblique angles or intended mobile resolution as applicable.
 
 [Material API](https://threejs.org/docs/pages/Material.html.md) · [Migration Guide](https://github.com/mrdoob/three.js/wiki/Migration-Guide) · [r186 notes](https://github.com/mrdoob/three.js/releases/tag/r186) · [r187 notes](https://github.com/mrdoob/three.js/releases/tag/r187)
+ 

@@ -3,9 +3,9 @@ import type { ReactNode } from 'react'
 import { ArrowRight } from 'lucide-react'
 
 const styles = {
-  primary: 'bg-cyan text-midnight hover:bg-ice',
+  primary: 'bg-brand text-coal hover:bg-brand-dark',
   ghost: 'border border-current/40 hover:border-current hover:bg-current/5',
-  dark: 'bg-midnight text-white hover:bg-graphite',
+  dark: 'bg-coal text-white hover:bg-raised',
 }
 export const buttonClass = (kind: keyof typeof styles = 'primary') =>
   `group inline-flex min-h-12 items-center justify-center gap-3 rounded-[3px] px-6 py-3 font-display text-base font-medium transition-colors duration-200 ${styles[kind]}`
@@ -27,9 +27,9 @@ export function DemoBadge({ children = 'Demonstration data. Not live customer tr
 export function PageHero({ title, intro, children }: { title: string; intro: string; children?: ReactNode }) {
   return (
     <header className="shell pt-40 pb-16 md:pt-52 md:pb-24">
-      <h1 className="hero-type max-w-[13ch]">{title}</h1>
+      <h1 className="hero-type max-w-[18ch]">{title}</h1>
       <div className="mt-10 grid gap-8 md:grid-cols-12">
-        <p className="max-w-[58ch] text-lg text-mute md:col-span-6 md:col-start-7 md:text-xl">{intro}</p>
+        <p className="max-w-[58ch] text-base text-mute md:col-span-6 md:col-start-7 md:text-lg">{intro}</p>
         {children && <div className="flex flex-wrap gap-3 md:col-span-6 md:col-start-7">{children}</div>}
       </div>
     </header>

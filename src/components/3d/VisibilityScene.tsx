@@ -87,7 +87,7 @@ function Trees({ parts, perTile, tiles }: { parts: THREE.Mesh[]; perTile: number
 function Skyline({ parts }: { parts: THREE.Mesh[] }) {
   const materials = useMemo(() => parts.map((p) => {
     const name = (p.material as THREE.Material).name
-    return new THREE.MeshBasicMaterial({ color: name === 'window_warm' ? '#d99a5b' : name === 'window_cool' ? '#6fb7e0' : '#0a1829', fog: false })
+    return new THREE.MeshBasicMaterial({ color: name === 'window_warm' ? '#d99a5b' : name === 'window_cool' ? '#e8d9c4' : '#161617', fog: false })
   }), [parts])
   useEffect(() => () => materials.forEach((m) => m.dispose()), [materials])
   return <>{parts.map((p, i) => <mesh key={i} geometry={p.geometry} material={materials[i]} layers={NO_REFLECTION} />)}</>
@@ -97,7 +97,7 @@ function Skyline({ parts }: { parts: THREE.Mesh[] }) {
 function ExpectedRoute() {
   const line = useMemo(() => ribbon([new THREE.Vector3(0, 0.05, 4), new THREE.Vector3(0, 0.05, 420)], 0.55), [])
   const material = useMemo(() => {
-    const m = routeMaterial('#9fb6cc', 40)
+    const m = routeMaterial('#b3b3b4', 40)
     return m
   }, [])
   useEffect(() => () => { line.geometry.dispose(); material.dispose() }, [line, material])
@@ -105,7 +105,7 @@ function ExpectedRoute() {
     const u = material.uniforms, p = journey.phase
     u.uTime!.value = clock.elapsedTime
     u.uOpacity!.value = p < 3 ? 0.75 * smooth(0.9, 1.4, p) * (1 - journey.dark) : 0.5 * smooth(0.05, 0.5, journey.sol)
-    ;(u.uColor!.value as THREE.Color).set(p < 3 ? '#9fb6cc' : '#37d7ff'); u.uDraw!.value = 420 * (p < 3 ? smooth(0.95, 1.7, p) : smooth(0.05, 1.1, journey.sol)); u.uFade!.value = 420
+    ;(u.uColor!.value as THREE.Color).set(p < 3 ? '#b3b3b4' : '#34e08a'); u.uDraw!.value = 420 * (p < 3 ? smooth(0.95, 1.7, p) : smooth(0.05, 1.1, journey.sol)); u.uFade!.value = 420
     mesh.current!.scale.x = 1 + clamp01(camera.position.y / 60) * 2
     mesh.current!.visible = p < 2.5 || journey.act === 3
   })
@@ -122,11 +122,11 @@ function GpsSignal() {
     vertexShader: /* glsl */ `varying vec3 vN,vV,vP; void main(){ vP=position; vN=normalize(normalMatrix*normal); vec4 m=modelViewMatrix*vec4(position,1.); vV=normalize(-m.xyz); gl_Position=projectionMatrix*m; }`,
     fragmentShader: /* glsl */ `uniform float uTime,uOn; varying vec3 vN,vV,vP;
     void main(){ if(vP.y<0.) discard; float rim=pow(1.-abs(dot(normalize(vN),vV)),3.); float t=fract(uTime*.32); float w=smoothstep(.07,0.,abs(vP.y-t))*(1.-t);
-      gl_FragColor=vec4(mix(vec3(.008,.25,1.),vec3(.04,.68,1.),rim), (rim*.26+w*.26)*uOn*smoothstep(0.,.05,vP.y));
+      gl_FragColor=vec4(mix(vec3(.01,.42,.16),vec3(.12,.95,.42),rim), (rim*.26+w*.26)*uOn*smoothstep(0.,.05,vP.y));
       #include <colorspace_fragment>
     }`,
   }), [])
-  const ring = useMemo(() => { const m = ringMaterial(); m.uniforms.uColor!.value.set('#37d7ff'); return m }, []), beam = useMemo(beamMaterial, [])
+  const ring = useMemo(() => { const m = ringMaterial(); m.uniforms.uColor!.value.set('#34e08a'); return m }, []), beam = useMemo(beamMaterial, [])
   useEffect(() => () => { dome.dispose(); ring.dispose(); beam.dispose() }, [dome, ring, beam])
   const root = useRef<THREE.Group>(null), post = useRef<THREE.Mesh>(null), shell = useRef<THREE.Mesh>(null)
   useFrame(({ clock, camera }) => {

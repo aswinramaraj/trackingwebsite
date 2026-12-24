@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'GPS tracking devices', description: 
 export default function Page() {
   return (
     <>
-      <PageHero title="The part you fit and forget." intro="FleetTrack runs on the GT06N, a wired vehicle tracker supplied with an Airtel IoT SIM already inside." />
+      <PageHero title="The part you fit and forget." intro="FleetIndia runs on the GT06N, a wired vehicle tracker supplied with an Airtel IoT SIM already inside." />
       <Hardware heading={false} />
       <section className="shell py-24 md:py-32">
         <h2 className="title-type mb-14">What it is and what it sends</h2>
