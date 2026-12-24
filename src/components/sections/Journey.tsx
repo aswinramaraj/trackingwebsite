@@ -56,12 +56,12 @@ export function Journey() {
       </div>
 
       <section className="pointer-events-none relative flex min-h-svh flex-col justify-between pt-28 pb-10 md:justify-end md:pb-16">
-        <div aria-hidden className="absolute inset-0 bg-linear-to-b from-midnight/80 via-transparent to-midnight/90 md:bg-linear-to-r md:from-midnight/75 md:via-midnight/20 md:to-transparent" />
+        <div aria-hidden className="absolute inset-0 bg-linear-to-b from-coal/80 via-transparent to-coal/90 md:bg-linear-to-r md:from-coal/75 md:via-coal/20 md:to-transparent" />
         <div className="shell relative flex grow flex-col justify-between md:block md:grow-0">
-          <h1 className="hero-type max-w-[9ch]">Every Vehicle. Every Journey. Complete Control.</h1>
+          <h1 className="hero-type"><span className="block">Every Vehicle. </span><span className="block">Every Journey. </span><span className="block">Complete Control.</span></h1>
           <div className="md:mt-8">
-            <p className="max-w-[40ch] text-lg text-white/85 md:text-xl">Real-time vehicle visibility and intelligent fleet management. Everything connected in one platform.</p>
-            <div className="pointer-events-auto mt-7 flex flex-wrap gap-3"><ButtonLink href="#solution" arrow>Explore FleetTrack</ButtonLink><ButtonLink href="/contact" kind="ghost">Get a Demo</ButtonLink></div>
+            <p className="max-w-[40ch] text-base text-white/85 md:text-lg">Real-time vehicle visibility and intelligent fleet management. Everything connected in one platform.</p>
+            <div className="pointer-events-auto mt-7 flex flex-wrap gap-3"><ButtonLink href="#solution" arrow>Explore FleetIndia</ButtonLink><ButtonLink href="/contact" kind="ghost">Get a Demo</ButtonLink></div>
           </div>
         </div>
       </section>

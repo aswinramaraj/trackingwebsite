@@ -46,32 +46,32 @@ export default function FleetMap({ vehicles, selected, onSelect, positions, show
       >
         <NavigationControl position="top-right" showCompass={false} />
         <Source id="fence" type="geojson" data={fence}>
-          <Layer id="fence-fill" type="fill" layout={{ visibility: showFence ? 'visible' : 'none' }} paint={{ 'fill-color': '#80e7ff', 'fill-opacity': 0.08 }} />
-          <Layer id="fence-line" type="line" layout={{ visibility: showFence ? 'visible' : 'none' }} paint={{ 'line-color': '#80e7ff', 'line-width': 1.5, 'line-dasharray': [3, 2] }} />
+          <Layer id="fence-fill" type="fill" layout={{ visibility: showFence ? 'visible' : 'none' }} paint={{ 'fill-color': '#9be8bf', 'fill-opacity': 0.08 }} />
+          <Layer id="fence-line" type="line" layout={{ visibility: showFence ? 'visible' : 'none' }} paint={{ 'line-color': '#9be8bf', 'line-width': 1.5, 'line-dasharray': [3, 2] }} />
         </Source>
-        <Source id="routes" type="geojson" data={all}><Layer id="routes" type="line" paint={{ 'line-color': '#3f6e96', 'line-width': 2, 'line-opacity': 0.7 }} layout={{ 'line-join': 'round' }} /></Source>
+        <Source id="routes" type="geojson" data={all}><Layer id="routes" type="line" paint={{ 'line-color': '#8a8a8a', 'line-width': 2, 'line-opacity': 0.7 }} layout={{ 'line-join': 'round' }} /></Source>
         <Source id="done" type="geojson" data={done}>
-          <Layer id="done-casing" type="line" layout={{ 'line-cap': 'round', 'line-join': 'round', visibility: showHistory ? 'visible' : 'none' }} paint={{ 'line-color': '#07111f', 'line-width': 8 }} />
-          <Layer id="done-line" type="line" layout={{ 'line-cap': 'round', 'line-join': 'round', visibility: showHistory ? 'visible' : 'none' }} paint={{ 'line-color': '#00d5ff', 'line-width': 4 }} />
+          <Layer id="done-casing" type="line" layout={{ 'line-cap': 'round', 'line-join': 'round', visibility: showHistory ? 'visible' : 'none' }} paint={{ 'line-color': '#0f0f10', 'line-width': 8 }} />
+          <Layer id="done-line" type="line" layout={{ 'line-cap': 'round', 'line-join': 'round', visibility: showHistory ? 'visible' : 'none' }} paint={{ 'line-color': '#3ccb7f', 'line-width': 4 }} />
         </Source>
-        {showFence && <Marker longitude={depot.center[0]} latitude={depot.center[1]} style={{ pointerEvents: 'none' }}><span className="label-type text-ice">{depot.name}</span></Marker>}
+        {showFence && <Marker longitude={depot.center[0]} latitude={depot.center[1]} style={{ pointerEvents: 'none' }}><span className="label-type text-signal-soft">{depot.name}</span></Marker>}
         {vehicles.map((v) => {
           const a = along(routes[v.route].coordinates, positions[v.id] ?? v.at), on = v.id === current.id, m = statusMeta[v.status]
           return (
             <Marker key={v.id} longitude={a.point[0]} latitude={a.point[1]} style={{ zIndex: on ? 3 : 1 }}>
               <button type="button" onClick={() => onSelect(v.id)} aria-pressed={on} aria-label={`${v.name}, ${v.plate}, ${m.label}`} className="group relative grid size-11 place-items-center">
-                <span className={`grid place-items-center rounded-full border-2 bg-midnight transition-[width,height] ${on ? 'size-10' : 'size-7'}`} style={{ borderColor: m.color }}>
+                <span className={`grid place-items-center rounded-full border-2 bg-coal transition-[width,height] ${on ? 'size-10' : 'size-7'}`} style={{ borderColor: m.color }}>
                   <svg viewBox="0 0 24 24" className={on ? 'size-5' : 'size-3.5'} style={{ transform: `rotate(${a.heading}deg)` }} aria-hidden>
                     {v.status === 'moving' ? <path d="M12 2 20 21l-8-4.5L4 21z" fill={m.color} /> : <rect x="6" y="6" width="12" height="12" fill={m.color} />}
                   </svg>
                 </span>
-                <span className={`label-type pointer-events-none absolute top-full left-1/2 -translate-x-1/2 whitespace-nowrap bg-midnight/90 px-2 py-0.5 ${on ? '' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'}`}>{v.plate}</span>
+                <span className={`label-type pointer-events-none absolute top-full left-1/2 -translate-x-1/2 whitespace-nowrap bg-coal/90 px-2 py-0.5 ${on ? '' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'}`}>{v.plate}</span>
               </button>
             </Marker>
           )
         })}
       </MapView>
-      {failed && <p role="status" className="label-type absolute inset-x-4 top-4 w-fit bg-midnight/90 px-3 py-2 text-amber">Street map unavailable. Demo routes are still shown.</p>}
+      {failed && <p role="status" className="label-type absolute inset-x-4 top-4 w-fit bg-coal/90 px-3 py-2 text-amber">Street map unavailable. Demo routes are still shown.</p>}
     </div>
   )
 }

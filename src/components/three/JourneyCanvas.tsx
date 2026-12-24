@@ -24,10 +24,10 @@ const WIDE: Shot[] = [
   { p: 2.15, pos: [-34, 66, 6], look: [0, 0, 6], fov: 44 },
   { p: 2.6, pos: [-30, 232, -70], look: [-6, 0, 40], fov: 46 },
   { p: 2.85, pos: [-6, 196, -124], look: [0, 44, 56], fov: 44 },
-  { p: 3.15, pos: [0, 110, -34], look: [0, 94, 60], fov: 38 },
-  { p: 3.4, pos: [0, 97.5, -20], look: [0, 97.5, 60], fov: 38 },
-  { p: 3.7, pos: [0, 97.5, -20], look: [0, 97.5, 60], fov: 38 },
-  { p: 5, pos: [0, 97.5, -18], look: [0, 97.5, 60], fov: 38 },
+  { p: 3.12, pos: [30, 116, -34], look: [0, 95, 60], fov: 38 },
+  { p: 3.45, pos: [34, 103, -18], look: [0, 97.5, 60], fov: 38 },
+  { p: 4, pos: [27, 101, -22], look: [0, 97.5, 60], fov: 38 },
+  { p: 5, pos: [-20, 99, -24], look: [0, 97.5, 60], fov: 38 },
   { p: 6, pos: [0, 97.5, -13], look: [0, 97.5, 60], fov: 38 },
 ]
 const TALL: Shot[] = [
@@ -37,10 +37,10 @@ const TALL: Shot[] = [
   { p: 2.15, pos: [-30, 84, 0], look: [0, 0, 4], fov: 54 },
   { p: 2.6, pos: [-14, 250, -70], look: [0, 0, 36], fov: 54 },
   { p: 2.85, pos: [-4, 210, -124], look: [0, 40, 56], fov: 54 },
-  { p: 3.15, pos: [0, 110, -33], look: [0, 94, 60], fov: 50 },
-  { p: 3.4, pos: [0, 97.5, -24], look: [0, 97.5, 60], fov: 50 },
-  { p: 3.7, pos: [0, 97.5, -24], look: [0, 97.5, 60], fov: 50 },
-  { p: 5, pos: [0, 97.5, -21], look: [0, 97.5, 60], fov: 50 },
+  { p: 3.12, pos: [18, 114, -36], look: [0, 95, 60], fov: 50 },
+  { p: 3.45, pos: [23, 103, -22], look: [0, 101.5, 60], fov: 50 },
+  { p: 4, pos: [17, 102, -24], look: [0, 101.5, 60], fov: 50 },
+  { p: 5, pos: [-13, 98.5, -22], look: [0, 97.5, 60], fov: 50 },
   { p: 6, pos: [0, 98.5, -27], look: [0, 97.5, 60], fov: 50 },
 ]
 
@@ -64,7 +64,7 @@ function flyOverEarth(cam: THREE.PerspectiveCamera, look: THREE.Vector3, s: numb
 /** Owns the timeline: smooths scroll, moves the road, flies the camera. */
 function Director() {
   const { camera, scene } = useThree()
-  const look = useMemo(() => new THREE.Vector3(), []), fogNear = useMemo(() => new THREE.Color('#07111f'), [])
+  const look = useMemo(() => new THREE.Vector3(), []), fogNear = useMemo(() => new THREE.Color('#0f0f10'), [])
   useEffect(() => { camera.layers.enable(1) }, [camera]) // see NO_REFLECTION in VisibilityScene
   useEffect(() => { scene.background = fogNear; scene.fog = new THREE.FogExp2(fogNear, 0.02); return () => { scene.fog = null } }, [scene, fogNear])
   useEffect(() => {
@@ -122,7 +122,7 @@ function Dust({ count, glow }: { count: number; glow: THREE.Texture }) {
     return g
   }, [count])
   useFrame(() => { ref.current!.position.z = -((journey.travelled * 0.9) % 60); ref.current!.visible = journey.phase > 0.8 && journey.sol < 2 })
-  return <group ref={ref}>{[0, 60].map((z) => <points key={z} geometry={geometry} position-z={z}><pointsMaterial map={glow} size={0.07} color="#80e7ff" transparent opacity={0.55} depthWrite={false} /></points>)}</group>
+  return <group ref={ref}>{[0, 60].map((z) => <points key={z} geometry={geometry} position-z={z}><pointsMaterial map={glow} size={0.07} color="#9be8bf" transparent opacity={0.55} depthWrite={false} /></points>)}</group>
 }
 
 function World({ high }: { high: boolean }) {
@@ -133,7 +133,7 @@ function World({ high }: { high: boolean }) {
     root.current!.visible = act > 1
     // the world brightens as it connects
     sky.current!.intensity = 0.55 + 0.75 * smooth(0.2, 2.4, sol); moon.current!.intensity = 0.8 + 0.7 * smooth(1.6, 2.6, sol)
-    blue.current!.intensity = 150 * signal
+    blue.current!.intensity = 85 * signal
   })
   // Compile and upload the later acts while the visitor is still looking at Earth, so the landing does not stutter.
   const warm = useRef<'wait' | 'ready' | 'done'>('wait')
@@ -163,21 +163,21 @@ function World({ high }: { high: boolean }) {
   useEffect(() => () => glow.dispose(), [glow])
   return (
     <group ref={root}>
-      <hemisphereLight ref={sky} args={['#5f86b5', '#0a1420', 0.55]} />
-      <directionalLight ref={moon} position={[16, 7, 14]} intensity={0.8} color="#b9d8f5" />
-      <directionalLight position={[-14, 9, -10]} intensity={0.9} color="#5fd8ff" />
+      <hemisphereLight ref={sky} args={['#818182', '#131314', 0.55]} />
+      <directionalLight ref={moon} position={[16, 7, 14]} intensity={0.8} color="#d4d4d5" />
+      <directionalLight position={[-14, 9, -10]} intensity={0.9} color="#c6f5da" />
       <Truck glow={glow} />
       <Highway glow={glow} reflect={high} />
-      <pointLight ref={blue} position={[5.5, 6.5, 3]} intensity={0} distance={34} decay={1.7} color="#168bff" />
+      <pointLight ref={blue} position={[5.5, 6.5, 3]} intensity={0} distance={34} decay={1.7} color="#18b866" />
       <VisibilityScene high={high} />
       <SolutionScene high={high} glow={glow} />
       <CommandCenterScene />
       <Dust glow={glow} count={high ? 420 : 160} />
       <Environment resolution={128} frames={1}>
-        <color attach="background" args={['#0a1626']} />
-        <Lightformer form="rect" intensity={5} position={[7, 4.6, 2]} scale={[16, 1.1, 1]} rotation-y={-Math.PI / 2} color="#cfe8ff" />
-        <Lightformer form="rect" intensity={1.6} position={[0, 9, 0]} scale={[3, 18, 1]} rotation-x={Math.PI / 2} color="#dcecff" />
-        <Lightformer form="rect" intensity={1.4} position={[-7, 3, -4]} scale={[1, 14, 1]} rotation-y={Math.PI / 2} color="#39c9ff" />
+        <color attach="background" args={['#151516']} />
+        <Lightformer form="rect" intensity={5} position={[7, 4.6, 2]} scale={[16, 1.1, 1]} rotation-y={-Math.PI / 2} color="#e4e4e5" />
+        <Lightformer form="rect" intensity={1.6} position={[0, 9, 0]} scale={[3, 18, 1]} rotation-x={Math.PI / 2} color="#eaeaeb" />
+        <Lightformer form="rect" intensity={1.4} position={[-7, 3, -4]} scale={[1, 14, 1]} rotation-y={Math.PI / 2} color="#4fe39a" />
         <Lightformer form="rect" intensity={0.9} position={[2, 2.4, 10]} scale={[10, 0.5, 1]} rotation-y={Math.PI} color="#ffffff" />
       </Environment>
     </group>
@@ -206,13 +206,13 @@ export default function JourneyCanvas({ tier, active, onReady, onLost }: { tier:
     </Canvas>
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       <div ref={(el) => { mark.el = el }} style={{ opacity: 0 }} className="group absolute top-0 left-0">
-        {['top-0 left-0 border-t-2 border-l-2', 'top-0 right-0 border-t-2 border-r-2', 'bottom-0 left-0 border-b-2 border-l-2', 'right-0 bottom-0 border-r-2 border-b-2'].map((c) => <span key={c} className={`absolute size-6 border-cyan md:size-9 ${c}`} />)}
-        <span className="label-type absolute bottom-full left-0 mb-3 flex items-center gap-2.5 bg-midnight/85 px-3 py-1.5 whitespace-nowrap text-ice opacity-0 transition-opacity duration-200 group-data-[locked=true]:opacity-100"><span className="size-2 rounded-full bg-cyan" />Truck located</span>
+        {['top-0 left-0 border-t-2 border-l-2', 'top-0 right-0 border-t-2 border-r-2', 'bottom-0 left-0 border-b-2 border-l-2', 'right-0 bottom-0 border-r-2 border-b-2'].map((c) => <span key={c} className={`absolute size-6 border-signal md:size-9 ${c}`} />)}
+        <span className="label-type absolute bottom-full left-0 mb-3 flex items-center gap-2.5 bg-coal/85 px-3 py-1.5 whitespace-nowrap text-signal-soft opacity-0 transition-opacity duration-200 group-data-[locked=true]:opacity-100"><span className="size-2 rounded-full bg-brand" />Truck located</span>
       </div>
       {PLACES.map((p, i) => (
         <div key={p.name} ref={(el) => { placeEls[i] = el }} style={{ opacity: 0 }} className="absolute top-0 left-0">
-          <span className="absolute size-3 -translate-1/2 rounded-full border-2 border-cyan bg-midnight" /><span className="absolute size-9 -translate-1/2 rounded-full border border-cyan/60" />
-          <span className="absolute top-7 -translate-x-1/2 bg-midnight/80 px-4 py-2 whitespace-nowrap md:top-0 md:left-9 md:translate-x-0 md:-translate-y-1/2"><span className="block font-display text-2xl leading-tight md:text-4xl">{p.name}</span>{p.note && <span className="label-type text-ice">{p.note}</span>}</span>
+          <span className="absolute size-3 -translate-1/2 rounded-full border-2 border-signal bg-coal" /><span className="absolute size-9 -translate-1/2 rounded-full border border-signal/60" />
+          <span className="absolute top-7 -translate-x-1/2 bg-coal/80 px-4 py-2 whitespace-nowrap md:top-0 md:left-9 md:translate-x-0 md:-translate-y-1/2"><span className="block font-display text-2xl leading-tight md:text-4xl">{p.name}</span>{p.note && <span className="label-type text-signal-soft">{p.note}</span>}</span>
         </div>
       ))}
     </div>

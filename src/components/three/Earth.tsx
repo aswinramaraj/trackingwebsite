@@ -41,12 +41,12 @@ void main(){
   n=patchIn(n,uIndia,uIndiaBox,uIndiaOn); n=patchIn(n,uSouth,uSouthBox,uSouthOn);
   float lights=pow(clamp((n.r-n.b*.55)*1.15,0.,1.),.85);
   float land=clamp(n.b*3.,0.,1.);
-  vec3 night=vec3(.003,.009,.02)+land*vec3(.018,.05,.095)+lights*mix(vec3(1.,.5,.16),vec3(1.,.86,.62),lights)*1.15;
+  vec3 night=vec3(.006,.006,.007)+land*vec3(.05,.045,.045)+lights*mix(vec3(1.,.5,.16),vec3(1.,.86,.62),lights)*1.15;
   float sun=dot(vN,uSun);
-  vec3 day=texture2D(uDay,vUv).rgb*vec3(.75,.92,1.12)*(.12+max(sun,0.)*1.25);
+  vec3 day=mix(vec3(dot(texture2D(uDay,vUv).rgb,vec3(.3,.6,.1))),texture2D(uDay,vUv).rgb,.35)*vec3(1.05,.97,.94)*(.12+max(sun,0.)*1.25);
   vec3 c=mix(night,day,smoothstep(-.06,.22,sun));
   float rim=pow(1.-max(dot(vN,vView),0.),4.5);
-  c+=vec3(.0,.42,.75)*rim*(.22+.95*smoothstep(-.35,.5,sun));
+  c+=vec3(.07,.42,.2)*rim*(.22+.95*smoothstep(-.35,.5,sun));
   gl_FragColor=vec4(c,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -56,7 +56,7 @@ const halo = /* glsl */ `
 uniform vec3 uSun; uniform float uOpacity; varying vec3 vN; varying vec3 vView;
 void main(){
   float d=dot(-vN,vView); float a=pow(clamp(d*2.9,0.,1.),3.2);
-  gl_FragColor=vec4(mix(vec3(0.,.5,.85),vec3(.5,.86,1.),smoothstep(0.,.8,dot(vN,uSun))), a*(.22+.6*smoothstep(-.4,.5,dot(vN,uSun)))*uOpacity);
+  gl_FragColor=vec4(mix(vec3(.04,.5,.22),vec3(.55,1.,.74),smoothstep(0.,.8,dot(vN,uSun))), a*(.22+.6*smoothstep(-.4,.5,dot(vN,uSun)))*uOpacity);
   #include <colorspace_fragment>
 }`
 
@@ -67,7 +67,7 @@ function Satellites() {
   const refs = useRef<(THREE.Group | null)[]>([])
   const group = useRef<THREE.Group>(null)
   const orbits = useMemo(() => [{ r: 142, tilt: [0.9, 0.3], speed: 0.1 }, { r: 150, tilt: [-0.75, 0.9], speed: -0.08 }, { r: 158, tilt: [0.2, -0.6], speed: 0.07 }], [])
-  const mats = useMemo(() => orbits.map(() => new THREE.LineBasicMaterial({ color: '#4fbfe6', transparent: true, depthWrite: false })), [orbits])
+  const mats = useMemo(() => orbits.map(() => new THREE.LineBasicMaterial({ color: '#5cb088', transparent: true, depthWrite: false })), [orbits])
   const rings = useMemo(() => orbits.map((o, i) => new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(new THREE.EllipseCurve(0, 0, o.r, o.r).getPoints(160).map((p) => new THREE.Vector3(p.x, 0, p.y))), mats[i])), [orbits, mats])
   useEffect(() => () => { rings.forEach((r) => r.geometry.dispose()); mats.forEach((m) => m.dispose()) }, [rings, mats])
   useFrame(({ clock }) => {
@@ -82,7 +82,7 @@ function Satellites() {
         <group key={i} rotation={[o.tilt[0]!, 0, o.tilt[1]!]}>
           <primitive object={rings[i]!} />
           <group ref={(g) => { refs.current[i] = g }}>
-            {[0, 2.1, 4.2].map((a) => <mesh key={a} position={[Math.cos(a) * o.r, 0, Math.sin(a) * o.r]}><sphereGeometry args={[0.85, 12, 12]} /><meshBasicMaterial color="#bff1ff" fog={false} toneMapped={false} /></mesh>)}
+            {[0, 2.1, 4.2].map((a) => <mesh key={a} position={[Math.cos(a) * o.r, 0, Math.sin(a) * o.r]}><sphereGeometry args={[0.85, 12, 12]} /><meshBasicMaterial color="#dffbec" fog={false} toneMapped={false} /></mesh>)}
           </group>
         </group>
       ))}

@@ -1,13 +1,12 @@
 const clean = (v: string | undefined) => v?.trim().replace(/\/+$/, '') || null
 
 export const site = {
-  name: 'FleetTrack',
+  name: 'FleetIndia',
   message: 'Every Vehicle. Every Journey. Complete Control.',
   description:
     'GPS vehicle tracking and fleet management. See live location, trips, geofences and alerts for one vehicle or a whole fleet.',
-  url: clean(process.env.NEXT_PUBLIC_SITE_URL) ?? 'http://localhost:4310',
+  url: clean(process.env.NEXT_PUBLIC_SITE_URL) ?? clean(process.env.RENDER_EXTERNAL_URL) ?? 'http://localhost:4310',
   appUrl: clean(process.env.NEXT_PUBLIC_APP_URL),
-  apiUrl: clean(process.env.NEXT_PUBLIC_API_URL),
   email: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
   phone: clean(process.env.NEXT_PUBLIC_CONTACT_PHONE),
 }

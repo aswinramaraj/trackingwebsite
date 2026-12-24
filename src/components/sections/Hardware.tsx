@@ -30,11 +30,11 @@ export function Hardware({ heading = true }: { heading?: boolean }) {
   }, [])
 
   return (
-    <section ref={ref} className="bg-navy">
+    <section ref={ref} className="bg-panel">
       <div className="shell py-24 md:py-36">
         {heading && <h2 className="title-type max-w-[14ch]">One small device behind it all.</h2>}
         <div className="mt-6 grid md:grid-cols-12 md:gap-10">
-          <div className="sticky top-18 z-10 h-[38svh] bg-navy md:top-[12svh] md:col-span-7 md:h-[76svh]">
+          <div className="sticky top-18 z-10 h-[38svh] bg-panel md:top-[12svh] md:col-span-7 md:h-[76svh]">
             <div className="relative h-[calc(100%-3rem)] mask-r-from-85% mask-r-to-100%">{live ? <SceneBoundary fallback={still}><TrackerCanvas pose={pose} active={visible} /></SceneBoundary> : still}</div>
             <p className="label-type absolute bottom-2 text-mute">GT06N tracker. Illustrative 3D model; the supplied unit may look different.</p>
           </div>

@@ -2,8 +2,8 @@
 
     blender -b --factory-startup -P assets-src/build_tracker.py -- public/models/tracker.glb [preview.png]
 """
-import math, sys
-import bpy
+import math, os, sys
+import bmesh, bpy
 from mathutils import Vector
 
 args = sys.argv[sys.argv.index("--") + 1:]
@@ -22,9 +22,9 @@ def mat(name, color, metal=0.0, rough=0.5, emit=0.0):
     return m
 
 
-SHELL = mat("shell", (0.018, 0.022, 0.028), 0.0, 0.42)
-INSET = mat("inset", (0.008, 0.010, 0.014), 0.0, 0.6)
-INK = mat("ink", (0.55, 0.62, 0.68), 0.0, 0.5)
+SHELL = mat("shell", (0.022, 0.022, 0.023), 0.0, 0.42)
+INSET = mat("inset", (0.010, 0.010, 0.011), 0.0, 0.6)
+INK = mat("ink", (0.75, 0.75, 0.75), 0.0, 0.5)
 PLUG = mat("plug", (0.6, 0.62, 0.62), 0.0, 0.5)
 STEEL = mat("steel", (0.55, 0.58, 0.62), 1.0, 0.3)
 LEDS = [mat("led_gps", (0.0, 0.55, 1.0), emit=4), mat("led_gsm", (0.05, 0.9, 0.35), emit=4), mat("led_power", (1.0, 0.12, 0.05), emit=4)]
@@ -62,7 +62,20 @@ box((0, 0, 0.085), (L, W, 0.155), SHELL, 0.055, 6)
 box((0, 0, -0.085), (L, W, 0.155), SHELL, 0.055, 6)
 box((0, 0, 0), (L - 0.03, W - 0.03, 0.05), INSET, 0.004, 1)
 box((-0.16, 0, 0.163), (1.5, 0.8, 0.008), INSET, 0.003, 2)
-text("FLEETTRACK", (-0.8, 0.14, 0.169), 0.17, INK)
+
+# the FleetIndia logo, printed on the label
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "blender"))
+from ft_brand import logo  # noqa: E402
+bm, k = bmesh.new(), 1.16 / 525
+for colour, poly in logo(os.path.join(HERE, "../public/brand/fleetindia.svg")):
+    f = bm.faces.new([bm.verts.new((-0.82 + x * k, 0.05 + y * k, 0.1695)) for x, y in poly])
+    f.material_index = 0 if colour in ("word", "#fff") else 1
+    f.normal_update()
+    if f.normal.z < 0:
+        f.normal_flip()
+bmesh.ops.triangulate(bm, faces=bm.faces)
+me = bpy.data.meshes.new("logo"); bm.to_mesh(me); me.materials.append(INK); me.materials.append(mat("brand_red", (0.75, 0.03, 0.035)))
+sc.collection.objects.link(bpy.data.objects.new("logo", me))
 text("GT06N  VEHICLE TRACKER", (-0.8, -0.08, 0.169), 0.075, INK)
 box((-0.5, -0.24, 0.168), (0.6, 0.008, 0.002), INK, 0)
 for i, (m, t) in enumerate(zip(LEDS, ("GPS", "GSM", "PWR"))):

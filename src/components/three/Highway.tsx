@@ -21,7 +21,7 @@ function Dashes() {
     m.instanceMatrix.needsUpdate = true
   }, [])
   useFrame(() => { ref.current!.position.z = -(journey.travelled % gap) })
-  return <instancedMesh ref={ref} args={[undefined, undefined, n * 2]} frustumCulled={false}><planeGeometry /><meshBasicMaterial color="#8fa3b8" /></instancedMesh>
+  return <instancedMesh ref={ref} args={[undefined, undefined, n * 2]} frustumCulled={false}><planeGeometry /><meshBasicMaterial color="#a0a0a1" /></instancedMesh>
 }
 
 /** Roadside lamps. Two real lights ride with the nearest poles so light sweeps over the trailer. */
@@ -55,7 +55,7 @@ function Lamps({ glow }: { glow: THREE.Texture }) {
   return (
     <>
       <group ref={group}>
-        <instancedMesh ref={poles} args={[undefined, undefined, n * 2]} frustumCulled={false}><boxGeometry /><meshStandardMaterial color="#1a2a3d" metalness={0.6} roughness={0.5} /></instancedMesh>
+        <instancedMesh ref={poles} args={[undefined, undefined, n * 2]} frustumCulled={false}><boxGeometry /><meshStandardMaterial color="#282829" metalness={0.6} roughness={0.5} /></instancedMesh>
         <points geometry={points} frustumCulled={false}><pointsMaterial ref={lampMat} map={glow} size={5} color="#ffe2b8" transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></points>
       </group>
       {lights.map((r, i) => <pointLight key={i} ref={r} position={[8.5, 7.4, 0]} color="#ffdcb0" intensity={210} distance={30} decay={1.8} />)}
@@ -70,17 +70,17 @@ export function Highway({ glow, reflect }: { glow: THREE.Texture; reflect: boole
       <mesh rotation-x={-Math.PI / 2} position-y={0}>
         <planeGeometry args={[ROAD, PERIOD * 2]} />
         {reflect
-          ? <MeshReflectorMaterial resolution={512} blur={[260, 60]} mixBlur={1.1} mixStrength={5} mixContrast={1} mirror={0.35} depthScale={0.6} minDepthThreshold={0.3} maxDepthThreshold={1.4} color="#0c141f" metalness={0} roughness={0.95} />
-          : <meshStandardMaterial color="#0c141f" metalness={0} roughness={0.9} />}
+          ? <MeshReflectorMaterial resolution={512} blur={[260, 60]} mixBlur={1.1} mixStrength={5} mixContrast={1} mirror={0.35} depthScale={0.6} minDepthThreshold={0.3} maxDepthThreshold={1.4} color="#131314" metalness={0} roughness={0.95} />
+          : <meshStandardMaterial color="#131314" metalness={0} roughness={0.9} />}
       </mesh>
-      {[-1, 1].map((s) => <mesh key={s} rotation-x={-Math.PI / 2} position={[s * 6.4, 0.012, 0]}><planeGeometry args={[0.16, PERIOD * 2]} /><meshBasicMaterial color="#61758b" /></mesh>)}
+      {[-1, 1].map((s) => <mesh key={s} rotation-x={-Math.PI / 2} position={[s * 6.4, 0.012, 0]}><planeGeometry args={[0.16, PERIOD * 2]} /><meshBasicMaterial color="#727273" /></mesh>)}
       <group>
         <Dashes />
         <Lamps glow={glow} />
         {targets.map((t, i) => (
           <group key={i}>
             <primitive object={t} />
-            <spotLight intensity={130} position={[(i ? 1 : -1) * 0.92, 0.95, 2.7]} target={t} angle={0.5} penumbra={1} distance={60} decay={1.5} color="#dcefff" />
+            <spotLight intensity={130} position={[(i ? 1 : -1) * 0.92, 0.95, 2.7]} target={t} angle={0.5} penumbra={1} distance={60} decay={1.5} color="#ececed" />
           </group>
         ))}
       </group>

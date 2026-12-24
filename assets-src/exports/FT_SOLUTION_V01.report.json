@@ -27,21 +27,5 @@
    15.4,
    3.95
   ]
- },
- "FT_ENV_COMMAND_CENTER_V01": {
-  "objects": [
-   "FT_ENV_COMMAND_WIDE_V01",
-   "FT_ENV_SCREEN_WIDE_V01",
-   "FT_ENV_COMMAND_TALL_V01",
-   "FT_ENV_SCREEN_TALL_V01"
-  ],
-  "triangles": 60,
-  "source_bytes": 6216,
-  "web_bytes": 4064,
-  "size_m": [
-   41.1,
-   0.7,
-   45.1
-  ]
  }
 }

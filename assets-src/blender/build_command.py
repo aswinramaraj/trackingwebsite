@@ -1,9 +1,9 @@
-"""Section 04, Inside FleetTrack: the room that forms around the dashboard display.
+"""Section 04, Inside FleetIndia: the room that forms around the dashboard display.
 
   blender -b --factory-startup -P assets-src/blender/build_command.py -- $PWD [--preview]
 
 Everything is placed relative to the centre of the display (HUB in SolutionScene.tsx). `f` points away from the visitor.
-The display itself (FT_ENV_COMMAND_CENTER_V01) comes from build_solution.py; run that first.
+The dashboard itself comes from build_dashboard.py; run that first.
 """
 import json
 import math
@@ -34,10 +34,10 @@ def build_room(coll, m):
     b.face([P(-HALF, FRONT, FLOOR), P(HALF, FRONT, FLOOR), P(HALF, BACK, FLOOR), P(-HALF, BACK, FLOOR)], m["floor"])
     b.face([P(-HALF, FRONT, CEIL), P(-HALF, BACK, CEIL), P(HALF, BACK, CEIL), P(HALF, FRONT, CEIL)], m["panel"])
     for x in (-24, 24):  # two light lines lead to the display
-        b.box((x, mid, FLOOR + 0.05), (0.22, deep, 0.1), m["cyan"])
+        b.box((x, mid, FLOOR + 0.05), (0.22, deep, 0.1), m["accent"])
     # raised step under the display
     b.box((0, BACK - 6, FLOOR + 0.9), (58, 11, 1.8), m["metal"])
-    b.box((0, BACK - 11.6, FLOOR + 1.7), (58, 0.12, 0.16), m["cyan"])
+    b.box((0, BACK - 11.6, FLOOR + 1.7), (58, 0.12, 0.16), m["accent"])
     # window wall behind the display: columns and rails, open to the city
     for x in (-61, -46, -31, 31, 46, 61):
         b.box((x, BACK, (FLOOR + CEIL) / 2), (1.5, 1.6, CEIL - FLOOR), m["metal"])
@@ -116,7 +116,7 @@ def build_table(coll, m):
         j = (i + 1) % 8
         b.face([low[i], low[j], top[j], top[i]], m["metal"])
     inner = [(x * 0.965, f0 + f * 0.945) for x, f in ring]
-    b.sweep(inner + inner[:1], [(-0.09, h0 + 0.05), (0.09, h0 + 0.05)], m["cyan"])
+    b.sweep(inner + inner[:1], [(-0.09, h0 + 0.05), (0.09, h0 + 0.05)], m["accent"])
     b.box((0, f0, (FLOOR + h0 - 1.6) / 2), (20, 9, h0 - 1.6 - FLOOR), m["panel"])
     with open(os.path.join(SITE, "src/lib/demo/routes.json")) as fh:
         lines = [r["coordinates"] for r in json.load(fh).values()]
@@ -141,11 +141,11 @@ def build_table(coll, m):
 def main():
     scene = reset()
     m = {
-        "floor": material("room_floor", (0.014, 0.022, 0.034), 0.4, 0.35), "panel": material("room_panel", (0.022, 0.034, 0.052), 0.2, 0.7),
-        "metal": material("room_metal", (0.045, 0.064, 0.090), 0.5, 0.45), "table": material("room_table", (0.008, 0.018, 0.032), 0.2, 0.4),
-        "frame": material("display_frame", (0.020, 0.030, 0.045), 0.8, 0.3), "screen": material("display_screen", (0.02, 0.03, 0.05), 0, 0.5),
-        "cyan": material("room_cyan", (0.02, 0.42, 0.85), 0, 0.5, 1.0), "light": material("room_light", (0.42, 0.62, 0.82), 0, 0.5, 0.7),
-        "monitor": material("room_monitor", (0.012, 0.075, 0.16), 0, 0.5, 0.7), "route": material("map_route", (0.03, 0.55, 0.95), 0, 0.5, 1.0), "pin": material("map_pin", (0.75, 0.94, 1.0), 0, 0.5, 1.0),
+        "floor": material("room_floor", (0.0212, 0.0212, 0.0218), 0.4, 0.35), "panel": material("room_panel", (0.0327, 0.0327, 0.0337), 0.2, 0.7),
+        "metal": material("room_metal", (0.0618, 0.0618, 0.0637), 0.5, 0.45), "table": material("room_table", (0.0169, 0.0169, 0.0174), 0.2, 0.4),
+        "frame": material("display_frame", (0.029, 0.029, 0.0299), 0.8, 0.3), "screen": material("display_screen", (0.0293, 0.0293, 0.0302), 0, 0.5),
+        "accent": material("room_accent", (0.03, 0.55, 0.2), 0, 0.5, 1.0), "light": material("room_light", (0.5919, 0.5919, 0.6097), 0, 0.5, 0.7),
+        "monitor": material("room_monitor", (0.01, 0.07, 0.03), 0, 0.5, 0.7), "route": material("map_route", (0.05, 0.62, 0.23), 0, 0.5, 1.0), "pin": material("map_pin", (0.93, 1.0, 0.95), 0, 0.5, 1.0),
     }
     room_c, wall_c, map_c = (collection(n) for n in ("FT_ENV_COMMAND_ROOM_V01", "FT_ENV_DISPLAY_WALL_V01", "FT_ENV_DIGITAL_MAP_V01"))
     room, wall, table = build_room(room_c, m), build_wall(wall_c, m), build_table(map_c, m)
@@ -161,7 +161,7 @@ def main():
         print("REPORT", k, v)
 
     before = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=os.path.join(raw, "FT_ENV_COMMAND_CENTER_V01.glb"))
+    bpy.ops.import_scene.gltf(filepath=os.path.join(raw, "FT_UI_DASHBOARD_V01.glb"))
     ref = collection("FT_REF_DISPLAY_V01")
     for o in [o for o in bpy.data.objects if o not in before]:
         for c in list(o.users_collection):

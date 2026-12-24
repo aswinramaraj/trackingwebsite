@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+# One service: the website and its small backend (/api/inquiries, /api/health) are the same Next.js app.
+services:
+  - type: web
+    name: fleetindia-website
+    runtime: node
+    region: singapore
+    plan: free
+    branch: try-another-style
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /robots.txt # not /api/health: a database outage must not take the website down
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: MONGODB_DB
+        value: fleetindia
+      # Asked for in the Render dashboard, never stored here.
+      - key: MONGODB_URI
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_SMTP_LOGIN
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: MAIL_TO
+        sync: false

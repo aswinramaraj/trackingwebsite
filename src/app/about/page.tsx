@@ -3,12 +3,12 @@ import Image from 'next/image'
 import { FinalCta } from '@/components/sections/FinalCta'
 import { PageHero, SpecList } from '@/components/ui'
 
-export const metadata: Metadata = { title: 'About', description: 'FleetTrack builds the tracker gateway, platform and apps as one system for vehicle owners and fleet operators.', alternates: { canonical: '/about' } }
+export const metadata: Metadata = { title: 'About', description: 'FleetIndia builds the tracker gateway, platform and apps as one system for vehicle owners and fleet operators.', alternates: { canonical: '/about' } }
 
 export default function Page() {
   return (
     <>
-      <PageHero title="Built around one question: where is it?" intro="FleetTrack makes GPS tracking for people who own one vehicle and businesses that run many. The answer should be quick, accurate and only visible to the right people." />
+      <PageHero title="Built around one question: where is it?" intro="FleetIndia makes GPS tracking for people who own one vehicle and businesses that run many. The answer should be quick, accurate and only visible to the right people." />
       <div className="relative h-[60svh] overflow-hidden"><Image src="/images/network.webp" alt="Illustration of connected vehicles on roads at night, seen from above" fill sizes="100vw" className="object-cover" /></div>
       <section className="shell grid gap-12 py-24 md:grid-cols-12 md:py-36">
         <h2 className="title-type md:col-span-5">How we work</h2>

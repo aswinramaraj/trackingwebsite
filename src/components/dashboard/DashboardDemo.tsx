@@ -21,7 +21,7 @@ function Table({ caption, head, rows }: { caption: string; head: string[]; rows:
       <table className="w-full min-w-[38rem] text-left text-[0.9375rem]">
         <caption className="sr-only">{caption}</caption>
         <thead><tr>{head.map((h) => <th key={h} scope="col" className="border-b border-line pr-4 pb-3 text-sm font-normal text-mute">{h}</th>)}</tr></thead>
-        <tbody>{rows.map((r, i) => <tr key={i} className="border-b border-line/60 transition-colors hover:bg-graphite/50">{r.map((c, k) => <td key={k} className="py-3.5 pr-4 tabular-nums">{c}</td>)}</tr>)}</tbody>
+        <tbody>{rows.map((r, i) => <tr key={i} className="border-b border-line/60 transition-colors hover:bg-raised/50">{r.map((c, k) => <td key={k} className="py-3.5 pr-4 tabular-nums">{c}</td>)}</tr>)}</tbody>
       </table>
     </div>
   )
@@ -66,7 +66,7 @@ function Vehicles() {
   return (
     <div className="grid gap-8 lg:grid-cols-[15rem_1fr]">
       <ul aria-label="Choose a vehicle">
-        {vehicles.map((v) => <li key={v.id}><button type="button" aria-pressed={v.id === sel.id} onClick={() => setSel(v)} className="flex w-full justify-between gap-3 border-b border-l-2 border-line/60 border-l-transparent py-3 pr-2 pl-3 text-left hover:bg-graphite aria-pressed:border-l-cyan aria-pressed:bg-graphite">{v.name}<StatusMark status={v.status} /></button></li>)}
+        {vehicles.map((v) => <li key={v.id}><button type="button" aria-pressed={v.id === sel.id} onClick={() => setSel(v)} className="flex w-full justify-between gap-3 border-b border-l-2 border-line/60 border-l-transparent py-3 pr-2 pl-3 text-left hover:bg-raised aria-pressed:border-l-signal aria-pressed:bg-raised">{v.name}<StatusMark status={v.status} /></button></li>)}
       </ul>
       <div aria-live="polite">
         <h4 className="font-display text-2xl">{sel.name}</h4><p className="label-type mt-1 text-mute">{sel.plate}, {sel.kind}</p>
@@ -92,14 +92,14 @@ export function DashboardDemo() {
     setTab(TABS[n]!.id); refs.current[n]?.focus()
   }
   return (
-    <div className="border border-line bg-navy text-white">
+    <div className="border border-line bg-panel text-white">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line p-4"><p className="font-display text-lg">Fleet overview</p><DemoBadge>Demonstration data</DemoBadge></div>
       <div className="md:grid md:grid-cols-[12rem_1fr]">
         <div role="tablist" aria-label="Dashboard sections" className="flex overflow-x-auto border-b border-line md:flex-col md:border-r md:border-b-0 md:py-3">
           {TABS.map((t, i) => (
             <button key={t.id} ref={(el) => { refs.current[i] = el }} type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={tab === t.id} tabIndex={tab === t.id ? 0 : -1} onKeyDown={(e) => keys(e, i)} onClick={() => setTab(t.id)}
               className="relative flex min-h-12 items-center gap-3 px-4 text-mute transition-colors hover:text-white aria-selected:text-white">
-              {tab === t.id && <motion.span layoutId="dash-tab" transition={{ duration: still ? 0 : 0.25 }} className="absolute inset-x-0 bottom-0 h-0.5 bg-cyan md:inset-x-auto md:inset-y-0 md:left-0 md:h-auto md:w-0.5" />}
+              {tab === t.id && <motion.span layoutId="dash-tab" transition={{ duration: still ? 0 : 0.25 }} className="absolute inset-x-0 bottom-0 h-0.5 bg-brand md:inset-x-auto md:inset-y-0 md:left-0 md:h-auto md:w-0.5" />}
               <t.icon aria-hidden size={18} />{t.label}
             </button>
           ))}

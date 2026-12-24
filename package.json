@@ -8,7 +8,9 @@
     "gsap": "^3.15.1",
     "lucide-react": "^1.96.0",
     "maplibre-gl": "^6.23.1",
+    "mongodb": "^8.0.0",
     "next": "^16.5.3",
+    "nodemailer": "^11.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.188.0"
@@ -16,6 +18,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.188.0",
@@ -24,18 +27,21 @@
     "tailwindcss": "^4.3.5",
     "typescript": "5.9"
   },
-  "name": "fleettrack-website",
+  "name": "fleetindia-website",
   "version": "0.1.0",
   "scripts": {
     "dev": "next dev -p 4310",
     "build": "next build",
-    "start": "next start -p 4310",
+    "start": "next start -p ${PORT:-4310}",
     "typecheck": "tsc --noEmit",
     "vendor": "node scripts/copy-vendor.mjs",
     "predev": "npm run vendor",
     "prebuild": "npm run vendor",
     "check": "node scripts/check-site.mjs",
     "stills": "node scripts/capture-stills.mjs"
+  },
+  "engines": {
+    "node": ">=22.24.0"
   },
   "private": true
 }

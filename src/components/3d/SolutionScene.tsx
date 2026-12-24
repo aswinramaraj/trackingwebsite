@@ -1,17 +1,16 @@
 'use client'
-import { useFrame, useThree } from '@react-three/fiber'
+import { useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { journey } from '@/components/three/journeyState'
 import { clamp01, seeded, smooth } from '@/components/three/math'
+import { DashboardModel, HALF, HUB } from './DashboardModel'
 import meta from './solution.meta.json'
 
-const URLS = { network: '/models/FT_ENV_CONNECTED_NETWORK_V01.glb', fleet: '/models/FT_VEHICLE_FLEET_V01.glb', display: '/models/FT_ENV_COMMAND_CENTER_V01.glb' }
+const URLS = { network: '/models/FT_ENV_CONNECTED_NETWORK_V01.glb', fleet: '/models/FT_VEHICLE_FLEET_V01.glb' }
 const DRACO = '/draco/', LAYER = 1 // not drawn in the wet road's reflection
 const { tile: TILE, span: SPAN, highway: HIGHWAY } = meta
-/** Centre of the dashboard display, where every link ends. The camera path below is built around it. */
-export const HUB = { y: 98, z: 60 }
 const dummy = new THREE.Object3D(), TAU = Math.PI * 2
 
 // The same curves the Blender script builds the roads from.
@@ -25,13 +24,13 @@ const reach = { value: 0 }
 /** Adds "only exists within reach of the signal" to a standard material, with a bright front as the signal passes. */
 function connected(source: THREE.Material) {
   const m = source.clone() as THREE.MeshStandardMaterial
-  if (m.name === 'net_edge') { m.emissive.set('#37b6ee'); m.emissiveIntensity = 1.5 }
-  if (m.name === 'net_asphalt') { m.emissive.set('#14283f'); m.emissiveIntensity = 0.9 }
+  if (m.name === 'net_edge') { m.emissive.set('#2fb673'); m.emissiveIntensity = 1.5 }
+  if (m.name === 'net_asphalt') { m.emissive.set('#232325'); m.emissiveIntensity = 0.9 }
   m.onBeforeCompile = (s) => {
     s.uniforms.uReach = reach
     s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec2 vGround;\nvoid main() {').replace('#include <project_vertex>', '#include <project_vertex>\nvGround = (modelMatrix * vec4(transformed, 1.)).xz;')
     s.fragmentShader = s.fragmentShader.replace('void main() {', 'varying vec2 vGround; uniform float uReach;\nvoid main() {\nfloat away = length(vGround); if (away > uReach) discard;')
-      .replace('#include <opaque_fragment>', '#include <opaque_fragment>\ngl_FragColor.rgb += vec3(.02,.3,.6) * exp(-pow((away-uReach)/7.,2.)) * (1.-smoothstep(260.,520.,uReach));')
+      .replace('#include <opaque_fragment>', '#include <opaque_fragment>\ngl_FragColor.rgb += vec3(.04,.45,.2) * exp(-pow((away-uReach)/7.,2.)) * (1.-smoothstep(260.,520.,uReach));')
   }
   m.customProgramCacheKey = () => 'connected'
   return m
@@ -85,7 +84,7 @@ const linkMaterial = () => new THREE.ShaderMaterial({
   uniform float uTime,uOpacity; varying float vT,vSide,vShow,vSeed,vNear;
   void main(){
     float across=1.-abs(vSide), p=fract(vT*1.4-uTime*.22-vSeed*7.), pulse=smoothstep(.86,.985,p)*smoothstep(1.,.99,p);
-    gl_FragColor=vec4(mix(vec3(.008,.26,1.),vec3(.04,.68,1.),vT*.6+pulse*.4)+pulse*.35, across*(.34+pulse*.9)*vNear*uOpacity*smoothstep(0.,.1,vShow));
+    gl_FragColor=vec4(mix(vec3(.01,.42,.16),vec3(.12,.95,.42),vT*.6+pulse*.4)+pulse*.35, across*(.34+pulse*.9)*vNear*uOpacity*smoothstep(0.,.1,vShow));
     #include <colorspace_fragment>
   }`,
 })
@@ -102,7 +101,7 @@ const markerMaterial = () => new THREE.ShaderMaterial({
     if(vShow<.02) discard;
     float r=length(gl_PointCoord*2.-1.), t=fract(uTime*.45+vSeed);
     float dot_=smoothstep(.25,.2,r), ring=band(r,.42,.07), wave=band(r,.42+t*.5,.06)*(1.-t), halo=pow(max(0.,1.-r),1.6)*.75;
-    vec3 c=mix(vec3(.008,.26,1.),vec3(.04,.68,1.),clamp(ring+dot_+wave,0.,1.)); c=mix(c,vec3(.85,.97,1.),dot_*.75);
+    vec3 c=mix(vec3(.01,.42,.16),vec3(.12,.95,.42),clamp(ring+dot_+wave,0.,1.)); c=mix(c,vec3(.94,1.,.96),dot_*.75);
     gl_FragColor=vec4(c,clamp(dot_+ring+wave*.7+halo,0.,1.)*min(1.,vShow*1.5));
     #include <colorspace_fragment>
   }`,
@@ -130,7 +129,7 @@ function Fleet({ high, glow }: { high: boolean; glow: THREE.Texture }) {
   }, [n, glow])
   useEffect(() => () => { fx.links.dispose(); fx.markers.dispose(); fx.lamps.dispose(); fx.link.dispose(); fx.marker.dispose(); fx.lamp.dispose() }, [fx])
   useEffect(() => {
-    const paints = ['#e8edf2', '#9aa7b4', '#48566a', '#1d3f66', '#c3ccd6'].map((c) => new THREE.Color(c)), r = seeded(5)
+    const paints = ['#ececed', '#a5a5a6', '#545455', '#0f5a38', '#cbcbcc'].map((c) => new THREE.Color(c)), r = seeded(5)
     refs.current.forEach((m, k) => { if (m && (bodies[k]!.material as THREE.Material).name === 'fleet_paint') for (let i = 0; i < m.count; i++) m.setColorAt(i, paints[Math.floor(r() * paints.length)]!) })
   }, [bodies])
 
@@ -166,7 +165,7 @@ function Fleet({ high, glow }: { high: boolean; glow: THREE.Texture }) {
     const tall = size.width / size.height < 0.95, open = smooth(2.75, 3.25, sol), u = fx.link.uniforms
     u.uTime!.value = fx.marker.uniforms.uTime!.value = t
     // the links gather at one point in the sky, then along the lower edge of the dashboard once it opens
-    ;(u.uHub!.value as THREE.Vector4).set(0, HUB.y - (tall ? 22 : 15) * open - 0.6 * open, HUB.z + 0.4, (tall ? 18 : 34) * open)
+    ;(u.uHub!.value as THREE.Vector4).set(0, HUB.y - ((tall ? HALF.tall : HALF.wide) + 1.1) * open, HUB.z + 0.4, (tall ? 18 : 34) * open)
     ;(u.uSize!.value as THREE.Vector2).set(size.width, size.height)
     u.uWidth!.value = tall ? 1.1 : 1.4; u.uOpacity!.value = 0.42 + 0.2 * smooth(2.65, 3, sol)
     u.uOpacity!.value *= 1 - smooth(0.02, 0.4, journey.cmd) // the room's floor closes over them
@@ -191,7 +190,7 @@ function SignalFront() {
     vertexShader: /* glsl */ `varying vec2 vP; void main(){ vP=position.xy; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
     fragmentShader: /* glsl */ `uniform float uReach; varying vec2 vP;
     void main(){ float d=length(vP)-uReach, w=1.2+uReach*.012; float a=(exp(-pow(d/w,2.))*.75+step(d,0.)*exp(d/(10.+uReach*.12))*.16)*(1.-smoothstep(260.,500.,uReach))*smoothstep(1.,12.,uReach);
-      if(a<.003) discard; gl_FragColor=vec4(.02,.5,1.,a);
+      if(a<.003) discard; gl_FragColor=vec4(1.,.09,.07,a);
       #include <colorspace_fragment>
     }`,
   }), [])
@@ -200,42 +199,9 @@ function SignalFront() {
   return <mesh ref={ref} material={material} rotation-x={-Math.PI / 2} position-y={0.4} layers={LAYER}><planeGeometry args={[1100, 1100]} /></mesh>
 }
 
-/** The display from Blender with the real dashboard on it. The picture is only fetched once the visitor is on their way. */
-function Dashboard() {
-  const { nodes } = useGLTF(URLS.display, DRACO), { gl } = useThree(), root = useRef<THREE.Group>(null)
-  const asked = useRef(false), wide = useRef<THREE.Group>(null), tall = useRef<THREE.Group>(null)
-  const mats = useMemo(() => [0, 1].map(() => new THREE.MeshBasicMaterial({ color: '#000', toneMapped: false, fog: false })), [])
-  useEffect(() => () => mats.forEach((m) => { m.map?.dispose(); m.dispose() }), [mats])
-  const mesh = (name: string) => { let found: THREE.Mesh | undefined; nodes[name]?.traverse((o) => { if ((o as THREE.Mesh).isMesh) found ??= o as THREE.Mesh }); return found }
-  useFrame(({ size }) => {
-    const portrait = size.width / size.height < 0.95, { act, sol } = journey, open = smooth(2.76, 3.2, sol)
-    if (!asked.current && act >= 2) {
-      asked.current = true
-      ;['/images/app-dashboard.webp', '/images/app-map-phone.webp'].forEach((url, i) => {
-        if ((i === 1) !== portrait) return
-        new THREE.TextureLoader().load(url, (t) => {
-          t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 8
-          gl.initTexture(t); mats[i]!.map = t; mats[i]!.needsUpdate = true
-        })
-      })
-    }
-    root.current!.visible = act === 3 && open > 0.002
-    root.current!.scale.set(0.2 + 0.8 * open, Math.max(0.01, open), 1)
-    wide.current!.visible = !portrait; tall.current!.visible = portrait
-    for (const m of mats) m.color.setScalar(m.map ? smooth(2.78, 2.98, sol) : 0.01)
-  })
-  const part = (name: string, i: number, ref: typeof wide) => (
-    <group ref={ref}>
-      <mesh geometry={mesh(`FT_ENV_COMMAND_${name}_V01`)?.geometry} material={mesh(`FT_ENV_COMMAND_${name}_V01`)?.material} layers={LAYER} />
-      <mesh geometry={mesh(`FT_ENV_SCREEN_${name}_V01`)?.geometry} material={mats[i]} layers={LAYER} />
-    </group>
-  )
-  return <group ref={root} position={[0, HUB.y, HUB.z]}>{part('WIDE', 0, wide)}{part('TALL', 1, tall)}</group>
-}
-
 /** Section 03. Continues on the same highway, with the same truck, in the same canvas as section 02. */
 export function SolutionScene({ high, glow }: { high: boolean; glow: THREE.Texture }) {
   useFrame(() => { reach.value = journey.reach })
-  return <><RoadNetwork tiles={high ? 4 : 3} /><SignalFront /><Fleet high={high} glow={glow} /><Dashboard /></>
+  return <><RoadNetwork tiles={high ? 4 : 3} /><SignalFront /><Fleet high={high} glow={glow} /><DashboardModel /></>
 }
 for (const url of Object.values(URLS)) useGLTF.preload(url, DRACO)

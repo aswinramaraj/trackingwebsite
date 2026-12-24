@@ -1,4 +1,4 @@
-"""Builds the FleetTrack articulated truck and exports a Draco-compressed GLB.
+"""Builds the FleetIndia articulated truck and exports a Draco-compressed GLB.
 
     blender -b --factory-startup -P assets-src/build_truck.py -- public/models/truck.glb [preview.png]
 
@@ -7,6 +7,7 @@ Everything static is joined into one mesh (one draw call per material); wheels
 stay separate, share one mesh, and are named wheel_* so the site can spin them.
 """
 import math
+import os
 import sys
 
 import bmesh
@@ -38,16 +39,16 @@ def mat(name, color, metal=0.0, rough=0.5, emit=None, strength=0.0, coat=0.0):
     return m
 
 
-PAINT = mat("paint", (0.035, 0.07, 0.12), 0.55, 0.28, coat=1.0)
-BODY = mat("trailer", (0.42, 0.47, 0.53), 0.25, 0.38)
-TRIM = mat("trim", (0.012, 0.015, 0.02), 0.1, 0.55)
-GLASS = mat("glass", (0.008, 0.014, 0.022), 0.4, 0.05, coat=1.0)
+PAINT = mat("paint", (0.005, 0.10, 0.04), 0.55, 0.28, coat=1.0)
+BODY = mat("trailer", (0.50, 0.50, 0.51), 0.25, 0.38)
+TRIM = mat("trim", (0.014, 0.014, 0.015), 0.1, 0.55)
+GLASS = mat("glass", (0.012, 0.012, 0.014), 0.4, 0.05, coat=1.0)
 METAL = mat("metal", (0.5, 0.54, 0.58), 1.0, 0.3)
 RUBBER = mat("rubber", (0.012, 0.012, 0.013), 0.0, 0.85)
 HEAD = mat("lamp_head", (1, 1, 1), 0, 0.3, (0.85, 0.94, 1.0), 6)
 AMBER = mat("lamp_amber", (1, 0.4, 0.05), 0, 0.4, (1.0, 0.36, 0.04), 3)
 RED = mat("lamp_red", (0.8, 0.02, 0.02), 0, 0.4, (1.0, 0.03, 0.02), 3)
-CYAN = mat("accent", (0.0, 0.66, 1.0), 0, 0.4, (0.0, 0.66, 1.0), 1.2)
+ACCENT = mat("accent", (0.05, 0.6, 0.2), 0, 0.4, (0.05, 0.6, 0.2), 1.2)
 
 
 def P(x, f, z):
@@ -173,7 +174,7 @@ for s in (-0.5, 0.5):
 box("grille", 0, 2.40, 1.52, 1.86, 0.06, 0.72, TRIM, 0.03)
 for i in range(6):
     box("slat", 0, 2.437, 1.25 + i * 0.105, 1.74, 0.03, 0.034, METAL if i == 5 else PAINT, 0.008)
-box("accent_front", 0, 2.45, 1.92, 1.5, 0.014, 0.018, CYAN, 0.003)
+box("accent_front", 0, 2.45, 1.92, 1.5, 0.014, 0.018, ACCENT, 0.003)
 box("intake", 0, 2.485, 0.72, 1.3, 0.04, 0.3, TRIM, 0.02)
 for i in range(3):
     box("intake_slat", 0, 2.508, 0.63 + i * 0.09, 1.2, 0.014, 0.018, METAL, 0.004)
@@ -216,7 +217,7 @@ for s in (-1, 1):
     finish(bm, "arch", TRIM)
     # chassis side: tank, battery box, skirt
     box("skirt", s * 1.2, -0.72, 0.72, 0.06, 1.75, 0.62, PAINT, 0.03)
-    box("skirt_line", s * 1.234, -0.72, 0.98, 0.008, 1.6, 0.014, CYAN, 0.002)
+    box("skirt_line", s * 1.234, -0.72, 0.98, 0.008, 1.6, 0.014, ACCENT, 0.002)
     box("step", s * 1.12, 0.36, 0.62, 0.26, 0.42, 0.05, METAL, 0.01)
     # side deflector between cab and trailer
     box("deflector", s * 1.2, -0.27, 2.35, 0.035, 0.56, 2.3, PAINT, 0.015)
@@ -245,7 +246,7 @@ for s in (-1, 1):
     for i in range(1, 12):
         box("seam", s * 1.2515, T0 - i * length / 12, 2.62, 0.005, 0.014, 2.6, METAL, 0)
     box("side_skirt", s * 1.2, -5.95, 0.78, 0.04, 4.9, 0.72, BODY, 0.02)
-    box("skirt_accent", s * 1.223, -5.95, 1.1, 0.008, 4.8, 0.02, CYAN, 0.002)
+    box("skirt_accent", s * 1.223, -5.95, 1.1, 0.008, 4.8, 0.02, ACCENT, 0.002)
     for i in range(7):
         box("side_mark", s * 1.272, -1.5 - i * 1.85, 1.27, 0.012, 0.12, 0.03, AMBER, 0.003)
     box("leg", s * 0.75, -3.25, 0.72, 0.12, 0.12, 0.8, METAL, 0.01)
@@ -263,25 +264,30 @@ TRAILER_AXLES = (-9.1, -10.4, -11.7)
 for f in TRAILER_AXLES:
     cyl("axle", 0, f, 0.52, 0.09, 2.0, TRIM)
 
-# wordmark on both sides
+# the FleetIndia logo on both sides; its white parts are drawn dark, because the trailer is white
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "blender"))
+from ft_brand import logo  # noqa: E402
+
+BRAND = mat("brand_red", (0.70, 0.022, 0.026), 0, 0.45)
+LOGO = logo(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../public/brand/fleetindia.svg"))
+LOGO_SCALE = 8.6 / 525
 for s in (-1, 1):
-    cu = bpy.data.curves.new("wordmark", "FONT")
-    cu.body = "FLEETTRACK"
-    cu.size = 1.12
-    cu.space_character = 1.12
-    cu.extrude = 0.002
-    cu.resolution_u = 3
-    cu.align_x, cu.align_y = "CENTER", "CENTER"
-    ob = bpy.data.objects.new("wordmark", cu)
+    me = bpy.data.meshes.new("wordmark")
+    bm = bmesh.new()
+    for colour, poly in LOGO:
+        face = bm.faces.new([bm.verts.new(((x - 262) * LOGO_SCALE, (y - 50) * LOGO_SCALE, 0)) for x, y in poly])
+        face.material_index = 0 if colour in ("word", "#fff") else 1
+        face.normal_update()
+        if face.normal.z < 0:
+            face.normal_flip()
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(TRIM)
+    me.materials.append(BRAND)
+    ob = bpy.data.objects.new("wordmark", me)
     scene.collection.objects.link(ob)
-    ob.matrix_world = Matrix.Translation(P(s * 1.256, mid + 0.1, 2.72)) @ Matrix.Rotation(s * math.pi / 2, 4, "Z") @ Matrix.Rotation(math.pi / 2, 4, "X")
-    bpy.context.view_layer.objects.active = ob
-    ob.select_set(True)
-    bpy.ops.object.convert(target="MESH")
-    ob = bpy.context.view_layer.objects.active
-    ob.data.materials.clear()
-    ob.data.materials.append(TRIM)
-    ob.select_set(False)
+    ob.matrix_world = Matrix.Translation(P(s * 1.262, mid + 0.1, 2.72)) @ Matrix.Rotation(s * math.pi / 2, 4, "Z") @ Matrix.Rotation(math.pi / 2, 4, "X")
     static.append(ob)
 
 # ---------------------------------------------------------------- join static parts
