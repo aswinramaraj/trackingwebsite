@@ -1,0 +1,59 @@
+{
+ "FT_ENV_HIGHWAY_V01": {
+  "objects": [
+   "FT_ENV_HIGHWAY_V01",
+   "FT_ENV_BARRIER_V01",
+   "FT_ENV_GROUND_V01"
+  ],
+  "triangles": 10436,
+  "source_bytes": 518900,
+  "web_bytes": 37016,
+  "size_m": [
+   920.0,
+   265.65,
+   19.54
+  ]
+ },
+ "FT_ENV_DRESSING_V01": {
+  "objects": [
+   "FT_ENV_TREE_V01",
+   "FT_ENV_CITY_DISTANT_V01"
+  ],
+  "triangles": 5014,
+  "source_bytes": 254488,
+  "web_bytes": 34848,
+  "size_m": [
+   1227.24,
+   1292.82,
+   86.57
+  ]
+ },
+ "FT_FX_GPS_SIGNAL_V01": {
+  "objects": [
+   "FT_FX_GPS_SIGNAL_V01",
+   "FT_FX_GPS_RING_V01"
+  ],
+  "triangles": 3970,
+  "source_bytes": 94464,
+  "web_bytes": 11812,
+  "size_m": [
+   2.0,
+   2.0,
+   2.0
+  ]
+ },
+ "FT_CAMERA_VISIBILITY_V01": {
+  "objects": [
+   "FT_CAMERA_VISIBILITY_V01",
+   "FT_CAMERA_TARGET_V01"
+  ],
+  "triangles": 0,
+  "source_bytes": 7792,
+  "web_bytes": 7792,
+  "size_m": [
+   0,
+   0,
+   0
+  ]
+ }
+}

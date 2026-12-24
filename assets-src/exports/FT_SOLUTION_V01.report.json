@@ -1,0 +1,47 @@
+{
+ "FT_ENV_CONNECTED_NETWORK_V01": {
+  "objects": [
+   "FT_ENV_CONNECTED_NETWORK_V01",
+   "FT_ENV_TOWN_V01"
+  ],
+  "triangles": 8026,
+  "source_bytes": 417788,
+  "web_bytes": 45216,
+  "size_m": [
+   881.03,
+   481.74,
+   38.97
+  ]
+ },
+ "FT_VEHICLE_FLEET_V01": {
+  "objects": [
+   "FT_VEHICLE_FLEET_CAR_V01",
+   "FT_VEHICLE_FLEET_VAN_V01",
+   "FT_VEHICLE_FLEET_TRUCK_V01"
+  ],
+  "triangles": 756,
+  "source_bytes": 44212,
+  "web_bytes": 12308,
+  "size_m": [
+   2.5,
+   15.4,
+   3.95
+  ]
+ },
+ "FT_ENV_COMMAND_CENTER_V01": {
+  "objects": [
+   "FT_ENV_COMMAND_WIDE_V01",
+   "FT_ENV_SCREEN_WIDE_V01",
+   "FT_ENV_COMMAND_TALL_V01",
+   "FT_ENV_SCREEN_TALL_V01"
+  ],
+  "triangles": 60,
+  "source_bytes": 6216,
+  "web_bytes": 4064,
+  "size_m": [
+   41.1,
+   0.7,
+   45.1
+  ]
+ }
+}

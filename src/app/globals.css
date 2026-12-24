@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-midnight: #07111f;
+  --color-navy: #0b192b;
+  --color-graphite: #152438;
+  --color-line: #23364e;
+  --color-cyan: #00d5ff;
+  --color-ice: #80e7ff;
+  --color-white: #f4f8fc;
+  --color-mute: #9db0c6;
+  --color-amber: #ffb547;
+  --color-alert: #ff7a6b;
+
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --text-hero: clamp(2.7rem, 7.4vw, 7rem);
+  --text-title: clamp(2.1rem, 4.9vw, 4.5rem);
+  --text-sub: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+@layer base {
+  html { background: var(--color-midnight); color: var(--color-white); scroll-padding-top: 6rem; }
+  body { font-family: var(--font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, [role='tab'], summary, select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 3px; }
+  ::selection { background: var(--color-cyan); color: var(--color-midnight); }
+}
+
+@utility shell { width: 100%; max-width: 88rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 4rem); }
+@utility hero-type { font-size: var(--text-hero); line-height: 0.94; letter-spacing: -0.035em; }
+@utility title-type { font-size: var(--text-title); line-height: 1; letter-spacing: -0.03em; }
+@utility label-type { font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.4; }
+@utility glass { background: rgb(11 25 43 / 0.78); backdrop-filter: blur(14px); border: 1px solid rgb(128 231 255 / 0.14); }
+
+/* Light sections reuse every component by swapping the ink tokens. */
+.on-light { background: var(--color-white); color: var(--color-midnight); --color-mute: #43566d; --color-line: #c6d2de; }
+.on-light :focus-visible { outline-color: var(--color-midnight); }
+
+/* maplibre controls in the site's palette */
+.maplibregl-ctrl-group { background: var(--color-navy) !important; border: 1px solid var(--color-line); border-radius: 2px !important; }
+.maplibregl-ctrl-group button + button { border-top-color: var(--color-line) !important; }
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
+.maplibregl-ctrl-attrib { background: rgb(7 17 31 / 0.8) !important; color: var(--color-mute) !important; }
+.maplibregl-ctrl-attrib a { color: var(--color-mute) !important; }
+.maplibregl-ctrl-attrib-button { filter: invert(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

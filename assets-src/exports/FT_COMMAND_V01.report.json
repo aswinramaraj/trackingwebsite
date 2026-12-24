@@ -1,0 +1,32 @@
+{
+ "FT_ENV_COMMAND_ROOM_V01": {
+  "objects": [
+   "FT_ENV_COMMAND_ROOM_V01",
+   "FT_ENV_DIGITAL_MAP_V01"
+  ],
+  "triangles": 1304,
+  "source_bytes": 70120,
+  "web_bytes": 15068,
+  "size_m": [
+   128.0,
+   121.8,
+   51.0
+  ]
+ },
+ "FT_ENV_DISPLAY_WALL_V01": {
+  "objects": [
+   "FT_ENV_DISPLAY_WALL_LEFT_V01",
+   "FT_ENV_DISPLAY_PICTURE_LEFT_V01",
+   "FT_ENV_DISPLAY_WALL_RIGHT_V01",
+   "FT_ENV_DISPLAY_PICTURE_RIGHT_V01"
+  ],
+  "triangles": 48,
+  "source_bytes": 7260,
+  "web_bytes": 5528,
+  "size_m": [
+   98.84,
+   13.33,
+   35.77
+  ]
+ }
+}
