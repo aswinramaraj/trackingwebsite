@@ -1,7 +1,7 @@
 const clean = (v: string | undefined) => v?.trim().replace(/\/+$/, '') || null
 
 export const site = {
-  name: 'FleetIndia',
+  name: 'En Vaahan',
   message: 'Every Vehicle. Every Journey. Complete Control.',
   description:
     'GPS vehicle tracking and fleet management. See live location, trips, geofences and alerts for one vehicle or a whole fleet.',

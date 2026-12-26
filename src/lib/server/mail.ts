@@ -21,9 +21,9 @@ const when = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 
 async function send(doc: WithId<InquiryDoc>) {
   const { key, from, to, login } = settings()
   const rows = [['Name', doc.name], ['Email', doc.email], ['Phone', doc.phone ?? 'Not given'], ['Wants to', doc.topic], ['Vehicles', doc.vehicles], ['Received', `${when.format(doc.createdAt)} IST`]] as const
-  const sender = 'FleetIndia website', subject = `${doc.topic}: ${doc.name} (${doc.vehicles})`.replace(/\s+/g, ' ')
+  const sender = 'En Vaahan website', subject = `${doc.topic}: ${doc.name} (${doc.vehicles})`.replace(/\s+/g, ' ')
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${doc.message}\n`
-  const html = `<div style="font:16px/1.5 Arial,sans-serif;color:#0f0f10;max-width:600px"><h1 style="font-size:20px">New enquiry from the website</h1><table style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="padding:4px 20px 4px 0;color:#5e5e5e">${k}</td><td style="padding:4px 0">${escape(v)}</td></tr>`).join('')}</table><p style="white-space:pre-wrap;border-left:3px solid #2fb46d;padding-left:14px">${escape(doc.message)}</p></div>`
+  const html = `<div style="font:16px/1.5 Arial,sans-serif;color:#0f0f10;max-width:600px"><h1 style="font-size:20px">New enquiry from the website</h1><table style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="padding:4px 20px 4px 0;color:#5e5e5e">${k}</td><td style="padding:4px 0">${escape(v)}</td></tr>`).join('')}</table><p style="white-space:pre-wrap;border-left:3px solid #2b84ea;padding-left:14px">${escape(doc.message)}</p></div>`
   // "Reply" in the mailbox answers the customer
   if (isSmtp(key)) {
     const mailer = nodemailer.createTransport({ host: 'smtp-relay.brevo.com', port: 2525 /* 587 is blocked on Render's free plan */, requireTLS: true, auth: { user: login!, pass: key! }, connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 20_000 })

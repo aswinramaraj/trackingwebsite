@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { FinalCta } from '@/components/sections/FinalCta'
 import { ButtonLink, PageHero, SpecList } from '@/components/ui'
 
-export const metadata: Metadata = { title: 'Pricing', description: 'How FleetIndia quotes work for one vehicle or a whole fleet.', alternates: { canonical: '/pricing' } }
+export const metadata: Metadata = { title: 'Pricing', description: 'How En Vaahan quotes work for one vehicle or a whole fleet.', alternates: { canonical: '/pricing' } }
 
 const offers = [
   { name: 'One vehicle', text: 'For your own car, bike, scooter or van.', cta: 'Ask for a price', items: ['GT06N tracker with SIM', 'Live map, trips and replay', 'Alerts on your phone', 'Sharing with family'] },

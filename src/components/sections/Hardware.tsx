@@ -30,7 +30,7 @@ export function Hardware({ heading = true }: { heading?: boolean }) {
   }, [])
 
   return (
-    <section ref={ref} className="bg-panel">
+    <section ref={ref} className="tone-gold bg-panel">
       <div className="shell py-24 md:py-36">
         {heading && <h2 className="title-type max-w-[14ch]">One small device behind it all.</h2>}
         <div className="mt-6 grid md:grid-cols-12 md:gap-10">

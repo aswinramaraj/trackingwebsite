@@ -29,10 +29,10 @@ export const vehicles: DemoVehicle[] = [
   { id: 'v6', plate: 'TN 00 FT 0106', name: 'West truck', kind: 'Truck', status: 'offline', driver: 'Driver F', route: 'r-palakkad', at: 0.9, speed: 0, ignition: false, batteryPercent: 50, gsmSignal: 0, satellites: 0, todayKm: 0, trips: 0, lastSeen: '3 h ago', serviceDays: 27, place: 'Navakkarai, Coimbatore South' },
 ]
 
-export const statusMeta: Record<Status, { label: string; color: string }> = {
-  moving: { label: 'Moving', color: '#5fc78a' },
-  stopped: { label: 'Stopped', color: '#f2f2f2' },
-  offline: { label: 'Offline', color: '#8a8a8a' },
+export const statusMeta: Record<Status, { label: string; /** for 3D */ color: string; /** for the page: follows the section's tone */ ink: string }> = {
+  moving: { label: 'Moving', color: '#5aaeff', ink: 'var(--color-go)' },
+  stopped: { label: 'Stopped', color: '#f2f2f2', ink: '#f2f2f2' },
+  offline: { label: 'Offline', color: '#8a8a8a', ink: '#8a8a8a' },
 }
 
 /** Circle geofence, as in the API: center + radiusM. */

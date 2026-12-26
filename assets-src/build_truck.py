@@ -1,4 +1,4 @@
-"""Builds the FleetIndia articulated truck and exports a Draco-compressed GLB.
+"""Builds the En Vaahan articulated truck and exports a Draco-compressed GLB.
 
     blender -b --factory-startup -P assets-src/build_truck.py -- public/models/truck.glb [preview.png]
 
@@ -39,7 +39,7 @@ def mat(name, color, metal=0.0, rough=0.5, emit=None, strength=0.0, coat=0.0):
     return m
 
 
-PAINT = mat("paint", (0.005, 0.10, 0.04), 0.55, 0.28, coat=1.0)
+PAINT = mat("paint", (0.006, 0.045, 0.18), 0.55, 0.28, coat=1.0)
 BODY = mat("trailer", (0.50, 0.50, 0.51), 0.25, 0.38)
 TRIM = mat("trim", (0.014, 0.014, 0.015), 0.1, 0.55)
 GLASS = mat("glass", (0.012, 0.012, 0.014), 0.4, 0.05, coat=1.0)
@@ -48,7 +48,7 @@ RUBBER = mat("rubber", (0.012, 0.012, 0.013), 0.0, 0.85)
 HEAD = mat("lamp_head", (1, 1, 1), 0, 0.3, (0.85, 0.94, 1.0), 6)
 AMBER = mat("lamp_amber", (1, 0.4, 0.05), 0, 0.4, (1.0, 0.36, 0.04), 3)
 RED = mat("lamp_red", (0.8, 0.02, 0.02), 0, 0.4, (1.0, 0.03, 0.02), 3)
-ACCENT = mat("accent", (0.05, 0.6, 0.2), 0, 0.4, (0.05, 0.6, 0.2), 1.2)
+ACCENT = mat("accent", (0.06, 0.33, 0.95), 0, 0.4, (0.06, 0.33, 0.95), 1.2)
 
 
 def P(x, f, z):
@@ -264,31 +264,12 @@ TRAILER_AXLES = (-9.1, -10.4, -11.7)
 for f in TRAILER_AXLES:
     cyl("axle", 0, f, 0.52, 0.09, 2.0, TRIM)
 
-# the FleetIndia logo on both sides; its white parts are drawn dark, because the trailer is white
+# the En Vaahan logo on both sides
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "blender"))
-from ft_brand import logo  # noqa: E402
+from ft_brand import label  # noqa: E402
 
-BRAND = mat("brand_red", (0.70, 0.022, 0.026), 0, 0.45)
-LOGO = logo(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../public/brand/fleetindia.svg"))
-LOGO_SCALE = 8.6 / 525
 for s in (-1, 1):
-    me = bpy.data.meshes.new("wordmark")
-    bm = bmesh.new()
-    for colour, poly in LOGO:
-        face = bm.faces.new([bm.verts.new(((x - 262) * LOGO_SCALE, (y - 50) * LOGO_SCALE, 0)) for x, y in poly])
-        face.material_index = 0 if colour in ("word", "#fff") else 1
-        face.normal_update()
-        if face.normal.z < 0:
-            face.normal_flip()
-    bmesh.ops.triangulate(bm, faces=bm.faces)
-    bm.to_mesh(me)
-    bm.free()
-    me.materials.append(TRIM)
-    me.materials.append(BRAND)
-    ob = bpy.data.objects.new("wordmark", me)
-    scene.collection.objects.link(ob)
-    ob.matrix_world = Matrix.Translation(P(s * 1.262, mid + 0.1, 2.72)) @ Matrix.Rotation(s * math.pi / 2, 4, "Z") @ Matrix.Rotation(math.pi / 2, 4, "X")
-    static.append(ob)
+    label(f"logo_side_{'l' if s < 0 else 'r'}", "logo-dark.png", 8.0, Matrix.Translation(P(s * 1.266, mid + 0.1, 2.72)) @ Matrix.Rotation(s * math.pi / 2, 4, "Z") @ Matrix.Rotation(math.pi / 2, 4, "X"), scene)
 
 # ---------------------------------------------------------------- join static parts
 bpy.ops.object.select_all(action="DESELECT")
@@ -348,7 +329,7 @@ tris = sum(len(p.vertices) - 2 for p in body.data.polygons) + n * sum(len(p.vert
 print("TRIANGLES", tris)
 bpy.ops.export_scene.gltf(filepath=OUT, export_format="GLB", export_yup=True, export_apply=True,
                           export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=6,
-                          export_draco_position_quantization=14, export_texcoords=False, export_animations=False)
+                          export_draco_position_quantization=14, export_texcoords=True, export_image_format="WEBP", export_image_quality=90, export_animations=False)
 
 if PREVIEW:
     w = bpy.data.worlds.new("w")

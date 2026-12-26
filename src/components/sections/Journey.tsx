@@ -61,7 +61,7 @@ export function Journey() {
           <h1 className="hero-type"><span className="block">Every Vehicle. </span><span className="block">Every Journey. </span><span className="block">Complete Control.</span></h1>
           <div className="md:mt-8">
             <p className="max-w-[40ch] text-base text-white/85 md:text-lg">Real-time vehicle visibility and intelligent fleet management. Everything connected in one platform.</p>
-            <div className="pointer-events-auto mt-7 flex flex-wrap gap-3"><ButtonLink href="#solution" arrow>Explore FleetIndia</ButtonLink><ButtonLink href="/contact" kind="ghost">Get a Demo</ButtonLink></div>
+            <div className="pointer-events-auto mt-7 flex flex-wrap gap-3"><ButtonLink href="#solution" arrow>Explore En Vaahan</ButtonLink><ButtonLink href="/contact" kind="ghost">Get a Demo</ButtonLink></div>
           </div>
         </div>
       </section>

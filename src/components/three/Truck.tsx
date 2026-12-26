@@ -32,7 +32,7 @@ export function Truck({ glow }: { glow: THREE.Texture }) {
     model.traverse((o) => {
       const m = (o as THREE.Mesh).material as THREE.MeshPhysicalMaterial | undefined
       if (m?.name === 'glass') { m.metalness = 0; m.roughness = 0.16; m.clearcoat = 0; m.specularIntensity = 0.45; m.envMapIntensity = 1.6 }
-      if (m?.name === 'paint') { m.color.set('#0f5a38'); m.metalness = 0.4; m.roughness = 0.34 }
+      if (m?.name === 'paint') { m.color.set('#0f3d7a'); m.metalness = 0.4; m.roughness = 0.34 }
       if (m?.name === 'lamp_amber') m.emissiveIntensity = 1.1
       if (m?.name === 'lamp_red') m.emissiveIntensity = 1.6
     })

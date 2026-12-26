@@ -63,19 +63,11 @@ box((0, 0, -0.085), (L, W, 0.155), SHELL, 0.055, 6)
 box((0, 0, 0), (L - 0.03, W - 0.03, 0.05), INSET, 0.004, 1)
 box((-0.16, 0, 0.163), (1.5, 0.8, 0.008), INSET, 0.003, 2)
 
-# the FleetIndia logo, printed on the label
+# the En Vaahan logo, printed on the label
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "blender"))
-from ft_brand import logo  # noqa: E402
-bm, k = bmesh.new(), 1.16 / 525
-for colour, poly in logo(os.path.join(HERE, "../public/brand/fleetindia.svg")):
-    f = bm.faces.new([bm.verts.new((-0.82 + x * k, 0.05 + y * k, 0.1695)) for x, y in poly])
-    f.material_index = 0 if colour in ("word", "#fff") else 1
-    f.normal_update()
-    if f.normal.z < 0:
-        f.normal_flip()
-bmesh.ops.triangulate(bm, faces=bm.faces)
-me = bpy.data.meshes.new("logo"); bm.to_mesh(me); me.materials.append(INK); me.materials.append(mat("brand_red", (0.75, 0.03, 0.035)))
-sc.collection.objects.link(bpy.data.objects.new("logo", me))
+from mathutils import Matrix  # noqa: E402
+from ft_brand import label  # noqa: E402
+label("logo", "logo-light.png", 1.08, Matrix.Translation((-0.27, 0.17, 0.1705)), sc)
 text("GT06N  VEHICLE TRACKER", (-0.8, -0.08, 0.169), 0.075, INK)
 box((-0.5, -0.24, 0.168), (0.6, 0.008, 0.002), INK, 0)
 for i, (m, t) in enumerate(zip(LEDS, ("GPS", "GSM", "PWR"))):
@@ -106,7 +98,7 @@ bpy.ops.object.convert(target="MESH"); bpy.ops.object.join()
 o = bpy.context.object; o.name = o.data.name = "tracker"
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 bpy.ops.export_scene.gltf(filepath=args[0], export_format="GLB", export_yup=True, export_draco_mesh_compression_enable=True,
-                          export_texcoords=False, export_animations=False)
+                          export_texcoords=True, export_image_format="WEBP", export_image_quality=90, export_animations=False)
 if len(args) > 1:
     w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
     next(n for n in w.node_tree.nodes if n.type == "BACKGROUND").inputs[0].default_value = (0.06, 0.1, 0.16, 1)

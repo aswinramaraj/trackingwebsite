@@ -28,7 +28,7 @@ export const routeMaterial = (color: string, spacing = 60) => new THREE.ShaderMa
 /** Ground rings expanding from the tracked vehicle. */
 export const ringMaterial = () => new THREE.ShaderMaterial({
   ...base,
-  uniforms: { uColor: { value: new THREE.Color('#3ccb7f') }, uTime: { value: 0 }, uOpacity: { value: 1 } },
+  uniforms: { uColor: { value: new THREE.Color('#ffc020') }, uTime: { value: 0 }, uOpacity: { value: 1 } },
   vertexShader: vert,
   fragmentShader: /* glsl */ `
   uniform vec3 uColor; uniform float uTime,uOpacity; varying vec2 vUv;
@@ -44,7 +44,7 @@ export const ringMaterial = () => new THREE.ShaderMaterial({
 /** Vertical link from the vehicle to the sky with a pulse travelling up. */
 export const beamMaterial = () => new THREE.ShaderMaterial({
   ...base,
-  uniforms: { uColor: { value: new THREE.Color('#9be8bf') }, uTime: { value: 0 }, uOpacity: { value: 1 } },
+  uniforms: { uColor: { value: new THREE.Color('#ffe09a') }, uTime: { value: 0 }, uOpacity: { value: 1 } },
   vertexShader: vert,
   fragmentShader: /* glsl */ `
   uniform vec3 uColor; uniform float uTime,uOpacity; varying vec2 vUv;

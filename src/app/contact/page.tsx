@@ -4,7 +4,7 @@ import { ContactForm } from '@/components/sections/ContactForm'
 import { databaseConfigured } from '@/lib/server/mongo'
 import { loginUrl, site } from '@/lib/site'
 
-export const metadata: Metadata = { title: 'Contact and demo', description: 'Request a FleetIndia demo, ask for a price or send a question.', alternates: { canonical: '/contact' } }
+export const metadata: Metadata = { title: 'Contact and demo', description: 'Request an En Vaahan demo, ask for a price or send a question.', alternates: { canonical: '/contact' } }
 
 export default async function Page() {
   await connection() // read the setting when the page is opened, not when the site is built

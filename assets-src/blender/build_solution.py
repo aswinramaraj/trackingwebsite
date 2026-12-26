@@ -176,7 +176,7 @@ def main():
         "window_cool": material("net_window_cool", (1.0, 0.88, 0.74), 0, 0.5, 0.9),
         "car_paint": material("fleet_paint", (0.6544, 0.6544, 0.674), 0.35, 0.35),
         "white_paint": material("fleet_white", (0.8058, 0.8058, 0.83), 0.05, 0.45),
-        "cab_paint": material("fleet_cab", (0.005, 0.10, 0.04), 0.4, 0.35),
+        "cab_paint": material("fleet_cab", (0.006, 0.045, 0.18), 0.4, 0.35),
         "glass": material("fleet_glass", (0.0096, 0.0096, 0.0099), 0, 0.12),
         "tyre": material("fleet_tyre", (0.01, 0.01, 0.012), 0, 0.9),
     }

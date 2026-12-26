@@ -16,7 +16,7 @@ export function PlatformIntro({ film }: { film: boolean }) {
   const root = useRef<HTMLDivElement>(null)
   useBeats(root, film, command, 'top top', [1.45, 2.5])
   return (
-    <section id="platform" aria-label="Inside FleetIndia" className={film ? 'pointer-events-none relative -mt-[100svh]' : 'relative bg-coal'}>
+    <section id="platform" aria-label="Inside En Vaahan" className={`tone-gold relative ${film ? 'pointer-events-none -mt-[100svh]' : 'bg-coal'}`}>
       <div ref={root} style={film ? { height: `${(command.length + 1) * 100}svh` } : undefined}>
         <div className={film ? 'sticky top-0 h-svh overflow-hidden' : ''}>
           {film ? <><div aria-hidden data-shade className="absolute inset-0 bg-coal/80 opacity-0" /><div aria-hidden data-beat="0.42,1.3" className="absolute inset-x-0 bottom-0 h-[38svh] bg-linear-to-t from-coal via-coal/85 to-transparent opacity-0" /><p className="sr-only">{copy.roomAlt}</p></>
@@ -36,8 +36,8 @@ export function PlatformIntro({ film }: { film: boolean }) {
 
 const VALUES = ['Easier vehicle monitoring', 'Better journey visibility', 'Tracking in one central place', 'More informed operational decisions']
 const PATHS = [
-  { title: 'Individual vehicle tracking', text: 'One car, bike or van. See it on your phone and share it with family.', href: '/vehicle-tracking', link: 'Vehicle tracking', src: '/images/app-map-phone.webp', alt: 'The FleetIndia map on a phone, following one demo vehicle', size: [780, 1560], pos: 'object-[50%_18%]' },
-  { title: 'Business fleet management', text: 'Every vehicle, driver and trip, with alerts and daily reports.', href: '/fleet-management', link: 'Fleet management', src: '/images/app-dashboard.webp', alt: 'The FleetIndia dashboard with six demo vehicles', size: [2000, 1500], pos: 'object-top' },
+  { title: 'Individual vehicle tracking', text: 'One car, bike or van. See it on your phone and share it with family.', href: '/vehicle-tracking', link: 'Vehicle tracking', src: '/images/app-map-phone.webp', alt: 'The En Vaahan map on a phone, following one demo vehicle', size: [780, 1560], pos: 'object-[50%_18%]' },
+  { title: 'Business fleet management', text: 'Every vehicle, driver and trip, with alerts and daily reports.', href: '/fleet-management', link: 'Fleet management', src: '/images/app-dashboard.webp', alt: 'The En Vaahan dashboard with six demo vehicles', size: [2000, 1500], pos: 'object-top' },
 ] as const
 
 /** The camera draws back and the one interface divides into the two ways of using it, which section 05 picks up. */
@@ -86,7 +86,7 @@ function TwoDirections({ film }: { film: boolean }) {
 /** Section 04, main part. Ordinary page content that rises over the last frame of the film. */
 export function PlatformSection({ film }: { film: boolean }) {
   return (
-    <section aria-label="Try FleetIndia" className={`relative ${film ? '-mt-[62svh]' : ''}`}>
+    <section aria-label="Try En Vaahan" className={`tone-gold relative ${film ? '-mt-[62svh]' : ''}`}>
       {film && <div aria-hidden className="h-[22svh] bg-linear-to-b from-transparent to-coal" />}
       <div className="bg-coal">
         <div className="shell pt-10 pb-20 md:pb-28">

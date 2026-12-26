@@ -1,4 +1,4 @@
-"""Shared Blender helpers for FleetIndia assets.
+"""Shared Blender helpers for En Vaahan assets.
 
 Coordinates: `f` is the driving direction. It is Blender -Y and becomes +Z in three.js; x and up are unchanged.
 """

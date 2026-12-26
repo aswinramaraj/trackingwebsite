@@ -8,6 +8,7 @@ import { glowTexture } from './glsl'
 import { Highway } from './Highway'
 import { rig, VisibilityScene } from '@/components/3d/VisibilityScene'
 import { SolutionScene } from '@/components/3d/SolutionScene'
+import { BrandPin } from '@/components/3d/BrandPin'
 import { CommandCenterScene } from '@/components/3d/CommandCenterScene'
 import commandShots from '@/components/3d/command.meta.json'
 import { BLACKOUT, command, gap, solution } from '@/components/3d/story'
@@ -122,18 +123,18 @@ function Dust({ count, glow }: { count: number; glow: THREE.Texture }) {
     return g
   }, [count])
   useFrame(() => { ref.current!.position.z = -((journey.travelled * 0.9) % 60); ref.current!.visible = journey.phase > 0.8 && journey.sol < 2 })
-  return <group ref={ref}>{[0, 60].map((z) => <points key={z} geometry={geometry} position-z={z}><pointsMaterial map={glow} size={0.07} color="#9be8bf" transparent opacity={0.55} depthWrite={false} /></points>)}</group>
+  return <group ref={ref}>{[0, 60].map((z) => <points key={z} geometry={geometry} position-z={z}><pointsMaterial map={glow} size={0.07} color="#e9e4d8" transparent opacity={0.55} depthWrite={false} /></points>)}</group>
 }
 
 function World({ high }: { high: boolean }) {
   const root = useRef<THREE.Group>(null), { gl, scene, camera } = useThree()
-  const sky = useRef<THREE.HemisphereLight>(null), moon = useRef<THREE.DirectionalLight>(null), blue = useRef<THREE.PointLight>(null)
+  const sky = useRef<THREE.HemisphereLight>(null), moon = useRef<THREE.DirectionalLight>(null), signalLight = useRef<THREE.PointLight>(null)
   useFrame(() => {
     const { act, signal, sol } = journey
     root.current!.visible = act > 1
     // the world brightens as it connects
     sky.current!.intensity = 0.55 + 0.75 * smooth(0.2, 2.4, sol); moon.current!.intensity = 0.8 + 0.7 * smooth(1.6, 2.6, sol)
-    blue.current!.intensity = 85 * signal
+    signalLight.current!.intensity = 60 * signal
   })
   // Compile and upload the later acts while the visitor is still looking at Earth, so the landing does not stutter.
   const warm = useRef<'wait' | 'ready' | 'done'>('wait')
@@ -165,19 +166,20 @@ function World({ high }: { high: boolean }) {
     <group ref={root}>
       <hemisphereLight ref={sky} args={['#818182', '#131314', 0.55]} />
       <directionalLight ref={moon} position={[16, 7, 14]} intensity={0.8} color="#d4d4d5" />
-      <directionalLight position={[-14, 9, -10]} intensity={0.9} color="#c6f5da" />
+      <directionalLight position={[-14, 9, -10]} intensity={0.9} color="#cfe4ff" />
       <Truck glow={glow} />
       <Highway glow={glow} reflect={high} />
-      <pointLight ref={blue} position={[5.5, 6.5, 3]} intensity={0} distance={34} decay={1.7} color="#18b866" />
+      <pointLight ref={signalLight} position={[5.5, 6.5, 3]} intensity={0} distance={34} decay={1.7} color="#ffb640" />
       <VisibilityScene high={high} />
       <SolutionScene high={high} glow={glow} />
       <CommandCenterScene />
+      <BrandPin />
       <Dust glow={glow} count={high ? 420 : 160} />
       <Environment resolution={128} frames={1}>
         <color attach="background" args={['#151516']} />
         <Lightformer form="rect" intensity={5} position={[7, 4.6, 2]} scale={[16, 1.1, 1]} rotation-y={-Math.PI / 2} color="#e4e4e5" />
         <Lightformer form="rect" intensity={1.6} position={[0, 9, 0]} scale={[3, 18, 1]} rotation-x={Math.PI / 2} color="#eaeaeb" />
-        <Lightformer form="rect" intensity={1.4} position={[-7, 3, -4]} scale={[1, 14, 1]} rotation-y={Math.PI / 2} color="#4fe39a" />
+        <Lightformer form="rect" intensity={1.4} position={[-7, 3, -4]} scale={[1, 14, 1]} rotation-y={Math.PI / 2} color="#5fb0ff" />
         <Lightformer form="rect" intensity={0.9} position={[2, 2.4, 10]} scale={[10, 0.5, 1]} rotation-y={Math.PI} color="#ffffff" />
       </Environment>
     </group>
@@ -205,7 +207,7 @@ export default function JourneyCanvas({ tier, active, onReady, onLost }: { tier:
       <Veil />
     </Canvas>
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div ref={(el) => { mark.el = el }} style={{ opacity: 0 }} className="group absolute top-0 left-0">
+      <div ref={(el) => { mark.el = el }} style={{ opacity: 0 }} className="tone-gold group absolute top-0 left-0">
         {['top-0 left-0 border-t-2 border-l-2', 'top-0 right-0 border-t-2 border-r-2', 'bottom-0 left-0 border-b-2 border-l-2', 'right-0 bottom-0 border-r-2 border-b-2'].map((c) => <span key={c} className={`absolute size-6 border-signal md:size-9 ${c}`} />)}
         <span className="label-type absolute bottom-full left-0 mb-3 flex items-center gap-2.5 bg-coal/85 px-3 py-1.5 whitespace-nowrap text-signal-soft opacity-0 transition-opacity duration-200 group-data-[locked=true]:opacity-100"><span className="size-2 rounded-full bg-brand" />Truck located</span>
       </div>

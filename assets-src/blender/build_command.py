@@ -1,4 +1,4 @@
-"""Section 04, Inside FleetIndia: the room that forms around the dashboard display.
+"""Section 04, Inside En Vaahan: the room that forms around the dashboard display.
 
   blender -b --factory-startup -P assets-src/blender/build_command.py -- $PWD [--preview]
 
@@ -144,8 +144,8 @@ def main():
         "floor": material("room_floor", (0.0212, 0.0212, 0.0218), 0.4, 0.35), "panel": material("room_panel", (0.0327, 0.0327, 0.0337), 0.2, 0.7),
         "metal": material("room_metal", (0.0618, 0.0618, 0.0637), 0.5, 0.45), "table": material("room_table", (0.0169, 0.0169, 0.0174), 0.2, 0.4),
         "frame": material("display_frame", (0.029, 0.029, 0.0299), 0.8, 0.3), "screen": material("display_screen", (0.0293, 0.0293, 0.0302), 0, 0.5),
-        "accent": material("room_accent", (0.03, 0.55, 0.2), 0, 0.5, 1.0), "light": material("room_light", (0.5919, 0.5919, 0.6097), 0, 0.5, 0.7),
-        "monitor": material("room_monitor", (0.01, 0.07, 0.03), 0, 0.5, 0.7), "route": material("map_route", (0.05, 0.62, 0.23), 0, 0.5, 1.0), "pin": material("map_pin", (0.93, 1.0, 0.95), 0, 0.5, 1.0),
+        "accent": material("room_accent", (0.03, 0.23, 0.85), 0, 0.5, 1.0), "light": material("room_light", (0.5919, 0.5919, 0.6097), 0, 0.5, 0.7),
+        "monitor": material("room_monitor", (0.01, 0.03, 0.09), 0, 0.5, 0.7), "route": material("map_route", (0.06, 0.33, 0.95), 0, 0.5, 1.0), "pin": material("map_pin", (0.93, 0.97, 1.0), 0, 0.5, 1.0),
     }
     room_c, wall_c, map_c = (collection(n) for n in ("FT_ENV_COMMAND_ROOM_V01", "FT_ENV_DISPLAY_WALL_V01", "FT_ENV_DIGITAL_MAP_V01"))
     room, wall, table = build_room(room_c, m), build_wall(wall_c, m), build_table(map_c, m)

@@ -25,7 +25,7 @@ export function Veil() {
         // darkness with a pool of light growing out of the truck
         float R=uHole*3.6,d=length(vec2((vP.x-uTruck.x)*uAspect,vP.y-uTruck.y));
         float a=uDark*mix(1.,smoothstep(R-.5,R+.12,d),step(.0001,uHole)), edge=exp(-pow((d-R)/.018,2.))*smoothstep(0.,.05,uHole)*(1.-uHole)*uDark;
-        gl_FragColor=vec4(vec3(.002,.002,.002)*(1.-edge)+vec3(.05,.6,.26)*edge, max(a,edge*.35));
+        gl_FragColor=vec4(vec3(.002,.002,.002)*(1.-edge)+vec3(.05,.28,.9)*edge, max(a,edge*.35));
         #include <colorspace_fragment>
         return;
       }

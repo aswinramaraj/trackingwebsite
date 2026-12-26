@@ -21,7 +21,7 @@ const FOCUS: Record<Key, RegExp[]> = {
   wide: [/MAP/, /CARD[245]/, /FLEET|CARD[01]/, /CARD|FLEET/],
   tall: [/MAP/, /ROW0/, /ROW|HEAD/, /MAP|ROW|HEAD/],
 }
-const PAINT = { Truck: '#2f9e63', Van: '#3f63c8', Car: '#e2502f' } // the colours of the app's own vehicle pictures
+const PAINT = { Truck: '#2b78d6', Van: '#3f63c8', Car: '#e2502f' } // the colours of the app's own vehicle pictures
 const NODE = { Truck: 'TRUCK', Van: 'VAN', Car: 'CAR' }, SIZE = { Truck: 0.3, Van: 0.42, Car: 0.46 }
 
 type Panel = { name: string; group: THREE.Group; home: THREE.Vector3; from: THREE.Vector3; turn: THREE.Vector3; delay: number; face: THREE.MeshBasicMaterial; lift: number; light: number }

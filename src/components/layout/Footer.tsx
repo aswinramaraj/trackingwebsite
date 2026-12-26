@@ -4,7 +4,7 @@ import { Logo } from './Logo'
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-coal">
+    <footer className="tone-gold border-t border-line bg-coal">
       <div className="shell grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-5"><Logo /><p className="mt-5 max-w-[34ch] text-mute">{site.message}</p></div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-1 md:col-span-7 md:grid-cols-3">
@@ -13,7 +13,7 @@ export function Footer() {
           {loginUrl && <a href={loginUrl} className="py-1.5 text-mute transition-colors hover:text-white">Log in</a>}
         </nav>
       </div>
-      <p className="shell border-t border-line py-6 text-sm text-mute">© {new Date().getFullYear()} FleetIndia. Vehicles, routes and figures shown on this site are demonstration data. Earth imagery: NASA EOSDIS GIBS.</p>
+      <p className="shell border-t border-line py-6 text-sm text-mute">© {new Date().getFullYear()} En Vaahan. Vehicles, routes and figures shown on this site are demonstration data.</p>
     </footer>
   )
 }

@@ -42,7 +42,7 @@ def palette():
         "building": material("building", (0.0209, 0.0209, 0.0215), 0, 1.0),
         "window_warm": material("window_warm", (1.0, 0.66, 0.34), 0, 0.5, 1.0),
         "window_cool": material("window_cool", (1.0, 0.88, 0.74), 0, 0.5, 1.0),
-        "signal": material("signal", (0.05, 0.7, 0.25), 0, 0.5, 1.0),
+        "signal": material("signal", (0.06, 0.33, 1.0), 0, 0.5, 1.0),
     }
 
 
@@ -235,7 +235,7 @@ def build_camera(coll):
         view.data.keyframe_insert("lens", frame=frame)
     sc = bpy.context.scene
     sc.frame_start, sc.frame_end = 0, 5 * PHASE
-    for name, frame in (("DESCENT", 0), ("A_TRUCK_RUNNING", 1), ("B_BLACKOUT", 2), ("C_FLEETINDIA", 3), ("D_TRUCK_MARKED", 4)):
+    for name, frame in (("DESCENT", 0), ("A_TRUCK_RUNNING", 1), ("B_BLACKOUT", 2), ("C_BRAND", 3), ("D_TRUCK_MARKED", 4)):
         sc.timeline_markers.new(name, frame=frame * PHASE)
     sc.camera = view
     return cam, tgt

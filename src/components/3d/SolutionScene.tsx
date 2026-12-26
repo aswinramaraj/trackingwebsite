@@ -24,13 +24,13 @@ const reach = { value: 0 }
 /** Adds "only exists within reach of the signal" to a standard material, with a bright front as the signal passes. */
 function connected(source: THREE.Material) {
   const m = source.clone() as THREE.MeshStandardMaterial
-  if (m.name === 'net_edge') { m.emissive.set('#2fb673'); m.emissiveIntensity = 1.5 }
+  if (m.name === 'net_edge') { m.emissive.set('#e09a00'); m.emissiveIntensity = 1.5 }
   if (m.name === 'net_asphalt') { m.emissive.set('#232325'); m.emissiveIntensity = 0.9 }
   m.onBeforeCompile = (s) => {
     s.uniforms.uReach = reach
     s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec2 vGround;\nvoid main() {').replace('#include <project_vertex>', '#include <project_vertex>\nvGround = (modelMatrix * vec4(transformed, 1.)).xz;')
     s.fragmentShader = s.fragmentShader.replace('void main() {', 'varying vec2 vGround; uniform float uReach;\nvoid main() {\nfloat away = length(vGround); if (away > uReach) discard;')
-      .replace('#include <opaque_fragment>', '#include <opaque_fragment>\ngl_FragColor.rgb += vec3(.04,.45,.2) * exp(-pow((away-uReach)/7.,2.)) * (1.-smoothstep(260.,520.,uReach));')
+      .replace('#include <opaque_fragment>', '#include <opaque_fragment>\ngl_FragColor.rgb += vec3(.7,.38,.03) * exp(-pow((away-uReach)/7.,2.)) * (1.-smoothstep(260.,520.,uReach));')
   }
   m.customProgramCacheKey = () => 'connected'
   return m
@@ -84,7 +84,7 @@ const linkMaterial = () => new THREE.ShaderMaterial({
   uniform float uTime,uOpacity; varying float vT,vSide,vShow,vSeed,vNear;
   void main(){
     float across=1.-abs(vSide), p=fract(vT*1.4-uTime*.22-vSeed*7.), pulse=smoothstep(.86,.985,p)*smoothstep(1.,.99,p);
-    gl_FragColor=vec4(mix(vec3(.01,.42,.16),vec3(.12,.95,.42),vT*.6+pulse*.4)+pulse*.35, across*(.34+pulse*.9)*vNear*uOpacity*smoothstep(0.,.1,vShow));
+    gl_FragColor=vec4(mix(vec3(.62,.37,.01),vec3(1.,.6,.05),vT*.6+pulse*.4)+pulse*.35, across*(.34+pulse*.9)*vNear*uOpacity*smoothstep(0.,.1,vShow));
     #include <colorspace_fragment>
   }`,
 })
@@ -101,7 +101,7 @@ const markerMaterial = () => new THREE.ShaderMaterial({
     if(vShow<.02) discard;
     float r=length(gl_PointCoord*2.-1.), t=fract(uTime*.45+vSeed);
     float dot_=smoothstep(.25,.2,r), ring=band(r,.42,.07), wave=band(r,.42+t*.5,.06)*(1.-t), halo=pow(max(0.,1.-r),1.6)*.75;
-    vec3 c=mix(vec3(.01,.42,.16),vec3(.12,.95,.42),clamp(ring+dot_+wave,0.,1.)); c=mix(c,vec3(.94,1.,.96),dot_*.75);
+    vec3 c=mix(vec3(.62,.37,.01),vec3(1.,.6,.05),clamp(ring+dot_+wave,0.,1.)); c=mix(c,vec3(1.,.98,.92),dot_*.75);
     gl_FragColor=vec4(c,clamp(dot_+ring+wave*.7+halo,0.,1.)*min(1.,vShow*1.5));
     #include <colorspace_fragment>
   }`,
@@ -129,7 +129,7 @@ function Fleet({ high, glow }: { high: boolean; glow: THREE.Texture }) {
   }, [n, glow])
   useEffect(() => () => { fx.links.dispose(); fx.markers.dispose(); fx.lamps.dispose(); fx.link.dispose(); fx.marker.dispose(); fx.lamp.dispose() }, [fx])
   useEffect(() => {
-    const paints = ['#ececed', '#a5a5a6', '#545455', '#0f5a38', '#cbcbcc'].map((c) => new THREE.Color(c)), r = seeded(5)
+    const paints = ['#ececed', '#a5a5a6', '#545455', '#0f3d7a', '#cbcbcc'].map((c) => new THREE.Color(c)), r = seeded(5)
     refs.current.forEach((m, k) => { if (m && (bodies[k]!.material as THREE.Material).name === 'fleet_paint') for (let i = 0; i < m.count; i++) m.setColorAt(i, paints[Math.floor(r() * paints.length)]!) })
   }, [bodies])
 
@@ -190,7 +190,7 @@ function SignalFront() {
     vertexShader: /* glsl */ `varying vec2 vP; void main(){ vP=position.xy; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
     fragmentShader: /* glsl */ `uniform float uReach; varying vec2 vP;
     void main(){ float d=length(vP)-uReach, w=1.2+uReach*.012; float a=(exp(-pow(d/w,2.))*.75+step(d,0.)*exp(d/(10.+uReach*.12))*.16)*(1.-smoothstep(260.,500.,uReach))*smoothstep(1.,12.,uReach);
-      if(a<.003) discard; gl_FragColor=vec4(1.,.09,.07,a);
+      if(a<.003) discard; gl_FragColor=vec4(1.,.58,.06,a);
       #include <colorspace_fragment>
     }`,
   }), [])

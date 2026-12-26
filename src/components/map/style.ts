@@ -12,7 +12,7 @@ const label = (id: string, classes: string[], size: number, color: string, minzo
   paint: { 'text-color': color, 'text-halo-color': '#0f0f10', 'text-halo-width': 1.4 },
 })
 
-/** FleetIndia's own dark basemap, drawn from OpenFreeMap vector tiles (OpenStreetMap data). */
+/** En Vaahan's own dark basemap, drawn from OpenFreeMap vector tiles (OpenStreetMap data). */
 export const nightStyle: StyleSpecification = {
   version: 8,
   glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',

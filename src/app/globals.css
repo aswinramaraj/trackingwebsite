@@ -5,12 +5,12 @@
   --color-panel: #1a1a1b;
   --color-raised: #262627;
   --color-line: #343435;
-  --color-brand: #3ccb7f;
-  --color-brand-dark: #2fb46d;
-  --color-signal: #3ccb7f;
-  --color-signal-soft: #9be8bf;
+  --color-brand: #3d9bff;
+  --color-brand-dark: #2b84ea;
+  --color-signal: #3d9bff;
+  --color-signal-soft: #a6d0ff;
   --color-white: #f2f2f2;
-  --color-go: #5fc78a;
+  --color-go: #5aaeff;
   --color-mute: #a8a8a8;
   --color-amber: #eaaa00;
   --color-alert: #f2867d;
@@ -39,6 +39,16 @@
 @utility title-type { font-size: var(--text-title); line-height: 1.08; letter-spacing: -0.03em; }
 @utility label-type { font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.4; }
 @utility glass { background: rgb(26 26 27 / 0.78); backdrop-filter: blur(14px); border: 1px solid rgb(255 255 255 / 0.1); }
+
+/* The story starts blue and turns yellow when visibility is lost (Section 02): these sections swap the brand tokens. */
+.tone-gold {
+  --color-brand: #ffc928;
+  --color-brand-dark: #f0b400;
+  --color-signal: #ffc928;
+  --color-signal-soft: #ffe69a;
+  --color-go: #ffcf45;
+  --color-amber: #d6d6d6; /* the demo label must not look like the brand */
+}
 
 /* Light sections reuse every component by swapping the ink tokens. */
 .on-light { background: var(--color-white); color: var(--color-coal); --color-mute: #5e5e5e; --color-line: #dcdcdc; }

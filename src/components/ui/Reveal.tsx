@@ -16,6 +16,7 @@ export function Reveal() {
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const items = gsap.utils.toArray<HTMLElement>('[data-reveal]').filter((el) => el.getBoundingClientRect().top > innerHeight * 0.92)
+      if (!items.length) return
       gsap.set(items, { autoAlpha: 0, y: 28 })
       ScrollTrigger.batch(items, { start: 'top 90%', once: true, onEnter: (b) => gsap.to(b, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.07, ease: 'power3.out', overwrite: true }) })
       // keyboard users can reach content before scrolling to it

@@ -1,4 +1,4 @@
-// Photographs the real FleetIndia web app (../tracker-app/web) filled with DEMONSTRATION data.
+// Photographs the real En Vaahan web app (../tracker-app/web) filled with DEMONSTRATION data.
 //   node scripts/capture-app.mjs [outDir]
 // The app is copied to a temporary folder and built there; the app's own folder is only read.
 // Every API call is answered here, so no backend, account or customer data is involved.
@@ -82,7 +82,7 @@ try {
     console.log(name)
   }
   // The 3D dashboard: one sharp picture of the whole app plus the position of every panel, so Blender can rebuild it as solid parts.
-  const logo = `data:image/svg+xml;base64,${readFileSync('public/brand/fleetindia.svg').toString('base64')}`, layout = {}
+  const logo = `data:image/svg+xml;base64,${readFileSync('public/brand/envaahan.svg').toString('base64')}`, layout = {}
   for (const [name, key, path, viewport, scale] of [['app-ui', 'wide', '/', { width: 1720, height: 1075 }, 1.6], ['app-ui-phone', 'tall', '/map', { width: 390, height: 780 }, 3]]) {
     const page = await browser.newPage({ viewport, deviceScaleFactor: scale, timezoneId: 'Asia/Kolkata', locale: 'en-IN' })
     await page.route('**/api/v1/**', (r) => r.fulfill({ json: { data: answer(new URL(r.request().url()).pathname.replace('/api/v1', '')) } }))
@@ -105,7 +105,7 @@ try {
       if (key === 'tall') return { w: innerWidth, h: innerHeight, markers, panels: [
         panel('TOPBAR', document.querySelector('.topbar'), [['.cmd-trigger', 0.4], ['.initials', 0.5]]), panel('MAP', document.querySelector('.map-main'), [['.map-btn', 0.6], ['.map-zoom', 0.6]]),
         panel('HEAD', document.querySelector('.map-side .head'), [['.chip', 0.4], ['.switch', 0.4]]), ...all('.vrow').map((e, i) => panel(`ROW${i}`, e, [['.thumb', 0.5]]))] }
-      // the product is called FleetIndia now; the app itself still shows its earlier name here
+      // the product is called En Vaahan now; the app itself still shows its earlier name here
       document.querySelector('.brand').innerHTML = `<img src="${logo}" style="height:38px;width:auto;margin-left:4px">`
       const [mapCard, fleet] = all('.main-side > .card')
       return { w: innerWidth, h: innerHeight, markers, panels: [

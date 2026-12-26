@@ -1,4 +1,4 @@
-"""The FleetIndia dashboard as a solid object: every panel of the real app is its own raised slab.
+"""The En Vaahan dashboard as a solid object: every panel of the real app is its own raised slab.
 
   blender -b --factory-startup -P assets-src/blender/build_dashboard.py -- $PWD [--preview]
 

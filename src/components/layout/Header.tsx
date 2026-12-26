@@ -9,14 +9,26 @@ import { Logo } from './Logo'
 
 export function Header() {
   const path = usePathname()
-  const [open, setOpen] = useState(false), [solid, setSolid] = useState(false)
+  const [open, setOpen] = useState(false), [solid, setSolid] = useState(false), [gold, setGold] = useState(false), [away, setAway] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null), panel = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const on = () => setSolid(scrollY > 40)
+    let last = scrollY
+    const on = () => {
+      const y = scrollY
+      setSolid(y > (path === '/' ? innerHeight * 0.9 : 40)) // the first screen of the film stays clear
+      if (y <= 40) { setAway(false); last = y } // always there at the top of the page
+      else if (Math.abs(y - last) > 8) { setAway(y > last); last = y } // moving ahead hides it, going back brings it in
+    }
     on(); addEventListener('scroll', on, { passive: true })
     return () => removeEventListener('scroll', on)
-  }, [])
+  }, [path])
+  useEffect(() => { // take the colour of the section passing under the header
+    const under = new Set<Element>()
+    const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? under.add(e.target) : under.delete(e.target))); setGold(under.size > 0) }, { rootMargin: '-6% 0px -93% 0px' })
+    document.querySelectorAll('main .tone-gold, footer.tone-gold').forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [path])
   useEffect(() => { setOpen(false) }, [path])
   useEffect(() => {
     if (!open) return
@@ -33,9 +45,11 @@ export function Header() {
   }, [open])
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 text-white transition-colors duration-300 ${solid || open ? 'border-b border-line bg-coal/92 backdrop-blur-md' : 'border-b border-transparent'}`}>
-      <div className="shell flex h-18 items-center justify-between gap-6">
-        <Link href="/" aria-label="FleetIndia home" className="relative z-10"><Logo /></Link>
+    <header className={`${gold ? 'tone-gold ' : ''}fixed inset-x-0 top-0 z-50 text-white transition-[color,background-color,translate] duration-300 has-[:focus-visible]:translate-y-0 motion-reduce:transition-none ${away && !open ? '-translate-y-full' : ''} ${open ? 'bg-coal' : ''}`}>
+      {/* no bar: only a soft shade once there is page text to pass under the links */}
+      <div aria-hidden className={`pointer-events-none absolute inset-x-0 top-0 h-32 bg-linear-to-b from-coal via-coal/80 via-55% to-transparent transition-opacity duration-300 ${solid && !open ? 'opacity-100' : 'opacity-0'}`} />
+      <div className="shell relative flex h-18 items-center justify-between gap-6">
+        <Link href="/" aria-label="En Vaahan home" className="relative z-10"><Logo /></Link>
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {primaryNav.map((n) => (
             <Link key={n.href} href={n.href} aria-current={path === n.href ? 'page' : undefined}

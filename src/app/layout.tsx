@@ -13,9 +13,9 @@ const mono = DM_Mono({ subsets: ['latin'], weight: '400', variable: '--font-dm-m
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: 'FleetIndia: GPS vehicle tracking and fleet management', template: '%s | FleetIndia' },
+  title: { default: 'En Vaahan: GPS vehicle tracking and fleet management', template: '%s | En Vaahan' },
   description: site.description,
-  openGraph: { type: 'website', siteName: site.name, title: site.message, description: site.description, images: [{ url: '/images/og.jpg', width: 1200, height: 630, alt: 'A FleetIndia truck on a highway at night' }] },
+  openGraph: { type: 'website', siteName: site.name, title: site.message, description: site.description, images: [{ url: '/images/og.jpg', width: 1200, height: 630, alt: 'An En Vaahan truck on a highway at night' }] },
   twitter: { card: 'summary_large_image' },
 }
 export const viewport: Viewport = { themeColor: '#0f0f10', colorScheme: 'dark' }

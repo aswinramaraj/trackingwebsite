@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { FinalCta } from '@/components/sections/FinalCta'
 import { PageHero } from '@/components/ui'
 
-export const metadata: Metadata = { title: 'Industries', description: 'How transport, delivery, field service, passenger transport and farm operators can use FleetIndia.', alternates: { canonical: '/industries' } }
+export const metadata: Metadata = { title: 'Industries', description: 'How transport, delivery, field service, passenger transport and farm operators can use En Vaahan.', alternates: { canonical: '/industries' } }
 
 const industries = [
   { name: 'Transport and haulage', need: 'Long routes, few check-ins, and customers asking for an arrival time.', use: 'Live position on the highway, long-stop alerts, and a temporary live link you can send to the customer.' },
@@ -17,7 +17,7 @@ export default function Page() {
   return (
     <>
       <PageHero title="Different loads. Same questions." intro="Where is it, when did it arrive, and how was it driven? Here is how the same platform answers for different kinds of work." />
-      <div className="relative h-[52svh] overflow-hidden"><Image src="/images/side.webp" alt="FleetIndia truck passing under highway lights at night" fill sizes="100vw" className="object-cover" /></div>
+      <div className="relative h-[52svh] overflow-hidden"><Image src="/images/side.webp" alt="En Vaahan truck passing under highway lights at night" fill sizes="100vw" className="object-cover" /></div>
       <section className="shell py-16 md:py-24">
         {industries.map((x) => (
           <article key={x.name} data-reveal className="grid gap-4 border-b border-line py-12 md:grid-cols-12 md:gap-8 md:py-16">
